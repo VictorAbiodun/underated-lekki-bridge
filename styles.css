@@ -317,15 +317,72 @@ a {
   filter: drop-shadow(0 18px 38px rgba(2, 20, 54, 0.38));
 }
 
-/* Persistent Blurry Dark Atmospheric Mist anchoring the bridge base so it never looks floating */
+/* Fluid Lagos Lagoon Ocean Wave Layers (locked to ~18vh across all laptop/desktop heights with 100% unclipped foam crests) */
+.ocean-wave-layer {
+  position: absolute;
+  left: -6%;
+  width: 112%;
+  height: clamp(120px, 19vh, 185px);
+  bottom: -10px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.ocean-back-layer {
+  z-index: 7;
+  height: clamp(122px, 19.5vh, 190px);
+  bottom: -2px;
+  transform: translate3d(0, 105%, 0) scale(1.04);
+}
+
+.ocean-left-layer {
+  z-index: 12;
+  transform: translate3d(-66vw, 44px, 0) rotate(-2.2deg) scale(1.06, 0.88);
+}
+
+.ocean-right-layer {
+  z-index: 13;
+  transform: translate3d(66vw, 48px, 0) rotate(2.2deg) scale(1.06, 0.88);
+}
+
+.ocean-wave-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Smooth Midnight-to-Black Floor Blend (anchors water seamlessly into #000000 storefront at any viewport height) */
+.ocean-black-floor {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -8px;
+  height: clamp(54px, 9.5vh, 96px);
+  z-index: 14;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 4, 14, 0) 0%,
+    rgba(0, 4, 14, 0.42) 38%,
+    rgba(0, 2, 8, 0.86) 70%,
+    #000000 88%,
+    #000000 100%
+  );
+  pointer-events: none;
+}
+
+/* Soft Opening Base Mist (grounds the peeking blurred tip at y=0, then yields cleanly to the vivid ocean waves) */
 .hero-bottom-mist {
   position: absolute;
   left: -6%;
   right: -6%;
   bottom: -24px;
   height: clamp(210px, 32vh, 310px);
-  z-index: 12;
-  opacity: 0.56;
+  z-index: 11;
+  opacity: 0.54;
   pointer-events: none;
   will-change: opacity, transform;
 }
@@ -1534,6 +1591,9 @@ a {
   .clouds-right-layer,
   .birds-left-layer,
   .birds-right-layer,
+  .ocean-back-layer,
+  .ocean-left-layer,
+  .ocean-right-layer,
   .pylon-layer,
   .hero-bottom-mist,
   .originals-wordmark,
@@ -1699,12 +1759,27 @@ a {
     max-width: 84vw;
   }
   .originals-wordmark {
-    bottom: 39%;
+    bottom: 40%;
     font-size: clamp(1.04rem, 4.75vw, 1.75rem);
     letter-spacing: 0.02em;
   }
+  .ocean-wave-layer {
+    left: -9%;
+    width: 118%;
+    bottom: -10px;
+    height: clamp(112px, 15.5dvh, 148px);
+  }
+  .ocean-back-layer {
+    bottom: -2px;
+    height: clamp(114px, 16dvh, 152px);
+  }
+  .ocean-wave-img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
   .hero-bottom-mist {
-    height: clamp(200px, 28dvh, 265px);
+    height: clamp(190px, 27dvh, 255px);
     bottom: -26px;
     opacity: 0.44;
   }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Top Navigation -->
@@ -85,6 +85,11 @@
           <!-- Editorial Wordmark sandwiched between clouds and rising bridge pylon -->
           <div class="originals-wordmark" id="originalsWordmark">WELCOME TO LAGOS</div>
 
+          <!-- Distant Lagos Lagoon Back Swell (behind the concrete bridge legs for 3D depth) -->
+          <div class="ocean-wave-layer ocean-back-layer" id="oceanBackLayer">
+            <img src="assets/ocean-back.png?v=3" alt="" class="ocean-wave-img" />
+          </div>
+
           <!-- Rising Lekki-Ikoyi Bridge Top / Twin Concrete Pylon -->
           <div class="pylon-layer" id="pylonLayer">
             <img
@@ -108,11 +113,20 @@
             </picture>
           </div>
 
-          <!-- Persistent Blurry Atmospheric Darkness Veil anchoring the bridge base (prevents floating) -->
+          <!-- Fluid Left & Right Ocean Waves that rush in from both sides and merge around the bridge base -->
+          <div class="ocean-wave-layer ocean-left-layer" id="oceanLeftLayer">
+            <img src="assets/ocean-left.png?v=3" alt="" class="ocean-wave-img" />
+          </div>
+          <div class="ocean-wave-layer ocean-right-layer" id="oceanRightLayer">
+            <img src="assets/ocean-right.png?v=3" alt="" class="ocean-wave-img" />
+          </div>
+
+          <!-- Soft Opening Base Mist + Seamless Bottom Black Floor -->
           <div class="hero-bottom-mist" id="heroBottomMist" aria-hidden="true">
             <div class="mist-blur-core"></div>
             <div class="mist-gradient-sheet"></div>
           </div>
+          <div class="ocean-black-floor" aria-hidden="true"></div>
         </div>
 
         <!-- Initial Opening State: Pure Clear Sky + UNDERATED + 3D Spinning Clothes -->
@@ -399,6 +413,6 @@
     </aside>
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

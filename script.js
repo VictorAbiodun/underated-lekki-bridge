@@ -410,6 +410,9 @@ const cloudsLeftLayer = document.getElementById('cloudsLeftLayer');
 const cloudsRightLayer = document.getElementById('cloudsRightLayer');
 const birdsLeftLayer = document.getElementById('birdsLeftLayer');
 const birdsRightLayer = document.getElementById('birdsRightLayer');
+const oceanBackLayer = document.getElementById('oceanBackLayer');
+const oceanLeftLayer = document.getElementById('oceanLeftLayer');
+const oceanRightLayer = document.getElementById('oceanRightLayer');
 const pylonLayer = document.getElementById('pylonLayer');
 const heroBottomMist = document.getElementById('heroBottomMist');
 const heroTop = document.getElementById('heroTop');
@@ -507,17 +510,30 @@ function animateLoop(now) {
 
     const bridgeIn = easeInOutSine(clamp01((p - 0.04) / 0.58));
     const cloudsIn = easeInOutSine(clamp01((p - 0.04) / 0.56));
+    const oceanMerge = easeInOutSine(clamp01((p - 0.10) / 0.56));
+    const oceanBackIn = easeOutCubic(clamp01((p - 0.20) / 0.48));
     const birdsLeftIn = easeInOutSine(clamp01((p - 0.12) / 0.56));
     const birdsRightIn = easeInOutSine(clamp01((p - 0.14) / 0.56));
     const wordmarkIn = easeOutCubic(clamp01((p - 0.34) / 0.34));
     const coordsIn = easeOutCubic(clamp01((p - 0.50) / 0.24));
     const horizonFade = easeOutCubic(clamp01((p - 0.88) / 0.12));
 
-    // Gentle ambient sky life once clouds & birds enter
+    // Gentle ambient sky + living Lagos Lagoon water motion
     const cloudDriftL = Math.sin(tSec * 0.65) * 6 * cloudsIn;
     const cloudDriftR = Math.cos(tSec * 0.58) * 6 * cloudsIn;
     const birdBobL = Math.sin(tSec * 1.35) * 5 * birdsLeftIn;
     const birdBobR = Math.cos(tSec * 1.15 + 0.8) * 5 * birdsRightIn;
+
+    // Fluid ocean surge pulse as left & right waves collide/merge in the middle + continuous living swell
+    const mergeCollision = Math.sin(clamp01((oceanMerge - 0.45) / 0.55) * Math.PI);
+    const waveSwayBack = Math.sin(tSec * 0.72) * (isMobile ? 9 : 14) * oceanBackIn;
+    const waveHeaveBack = Math.cos(tSec * 0.92) * 3.5 * oceanBackIn;
+    const waveSwayL = Math.sin(tSec * 1.12) * (isMobile ? 7 : 11) * oceanMerge;
+    const waveBobL = Math.sin(tSec * 1.42 + 0.5) * 4.5 * oceanMerge;
+    const waveStretchL = 1 + Math.sin(tSec * 1.25) * 0.025 * oceanMerge;
+    const waveSwayR = Math.cos(tSec * 1.04 + 0.9) * (isMobile ? 7 : 11) * oceanMerge;
+    const waveBobR = Math.cos(tSec * 1.34 + 1.1) * 4.5 * oceanMerge;
+    const waveStretchR = 1 + Math.cos(tSec * 1.20) * 0.025 * oceanMerge;
 
     // 1. Plane 1: Pure Clear Blue Sky (subtle cinema dolly + gentle mouse shift)
     if (heroBgLayer) {
@@ -616,14 +632,52 @@ function animateLoop(now) {
       birdsRightLayer.style.opacity = opacity.toFixed(3);
     }
 
-    // 8. Persistent Blurry Dark Atmospheric Mist underneath the bridge base:
-    // Softly grounds the peeking tip at p=0, ramps rapidly to full 1.0 as soon as the
-    // bridge rises so the lower legs NEVER look floating or disconnected at any scroll position!
+    // 7b. Distant Lagos Lagoon Back Swell (rises smoothly BEHIND the concrete bridge legs)
+    if (oceanBackLayer) {
+      const backYPct = 102 * (1 - oceanBackIn);
+      const backX = waveSwayBack + pointer.x * (isMobile ? 4 : 9);
+      const backY = waveHeaveBack - mergeCollision * 5;
+      const backScaleY = 0.94 + oceanBackIn * 0.06 + mergeCollision * 0.05;
+      const backOpacity = clamp01(oceanBackIn * 1.35) * 0.94;
+      oceanBackLayer.style.transform = `translate3d(${backX.toFixed(1)}px, calc(${backYPct.toFixed(2)}% + ${backY.toFixed(1)}px), 0) scale(1.04, ${backScaleY.toFixed(3)})`;
+      oceanBackLayer.style.opacity = backOpacity.toFixed(3);
+    }
+
+    // 7c. Fluid Left Ocean Wave: rushes IN from LEFT and merges seamlessly in the center around the bridge legs!
+    if (oceanLeftLayer) {
+      const startX = isMobile ? -76 : -66;
+      const xVw = startX * (1 - oceanMerge);
+      const yPx = 44 * (1 - oceanMerge) + waveBobL - mergeCollision * 7;
+      const rot = -2.2 * (1 - oceanMerge) + Math.sin(tSec * 0.95) * 0.45 * oceanMerge;
+      const scaleX = 1.10 - 0.06 * oceanMerge;
+      const scaleY = (0.86 + 0.14 * oceanMerge + mergeCollision * 0.07) * waveStretchL;
+      const pxShift = waveSwayL + pointer.x * (isMobile ? 6 : 14);
+      const opacity = clamp01(oceanMerge * 1.85);
+      oceanLeftLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+      oceanLeftLayer.style.opacity = opacity.toFixed(3);
+    }
+
+    // 7d. Fluid Right Ocean Wave: rushes IN from RIGHT and merges seamlessly into the Left Wave at the center!
+    if (oceanRightLayer) {
+      const startX = isMobile ? 76 : 66;
+      const xVw = startX * (1 - oceanMerge);
+      const yPx = 48 * (1 - oceanMerge) + waveBobR - mergeCollision * 8;
+      const rot = 2.2 * (1 - oceanMerge) - Math.cos(tSec * 0.90) * 0.45 * oceanMerge;
+      const scaleX = 1.10 - 0.06 * oceanMerge;
+      const scaleY = (0.86 + 0.14 * oceanMerge + mergeCollision * 0.08) * waveStretchR;
+      const pxShift = waveSwayR + pointer.x * (isMobile ? 6 : 16);
+      const opacity = clamp01(oceanMerge * 1.85);
+      oceanRightLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+      oceanRightLayer.style.opacity = opacity.toFixed(3);
+    }
+
+    // 8. Soft Opening Base Mist: grounds the peeking blurred tip at y=0, then gently softens out of the way
+    // as the bright sunlit Lagos Lagoon waves roll in and take over the base (waves fade to #000000 naturally!)
     if (heroBottomMist) {
-      const mistBase = isMobile ? 0.44 : 0.56;
-      const mistGrow = easeOutCubic(clamp01(p / 0.30));
-      const mistOpacity = mistBase + mistGrow * (1 - mistBase);
-      const mistScaleY = (isMobile ? 0.86 : 0.84) + mistGrow * 0.24 + horizonFade * 0.14;
+      const mistBase = isMobile ? 0.44 : 0.54;
+      const mistYield = easeOutCubic(clamp01((p - 0.14) / 0.40));
+      const mistOpacity = mistBase * (1 - mistYield * 0.82);
+      const mistScaleY = (isMobile ? 0.84 : 0.82) * (1 - mistYield * 0.18);
       heroBottomMist.style.opacity = mistOpacity.toFixed(3);
       heroBottomMist.style.transform = `scaleY(${mistScaleY.toFixed(3)})`;
       heroBottomMist.style.transformOrigin = 'center bottom';
