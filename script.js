@@ -481,18 +481,20 @@ function animateLoop(now) {
     const tSec = now * 0.001;
 
     // Smooth, proportional scroll choreography:
-    // p = 0.00: Clear blue sky + 3D spinning clothes ONLY
-    // p = 0.30..0.45: Clothes rising out, bridge mouth rising from bottom, clouds & birds gliding halfway in from sides
-    // p = 0.72..0.90: Full monumental lock-in (bridge, clouds, birds, full-vibrancy WELCOME TO LAGOS, coords)
-    const topExit = easeOutCubic(clamp01(p / 0.36));
-    const teesExit = easeOutQuad(clamp01(p / 0.46));
+    // p = 0.00: Clear blue sky + 3D spinning clothes + softly blurred bridge tips peeking at bottom
+    // p = 0.05..0.36: Clouds glide in from sides & bridge rises halfway up while shirts STAY crisp & visible!
+    // p = 0.36..0.66: Once bridge is halfway up & clouds are up, shirts smoothly drift upward and fade out to 0
+    // p = 0.68..0.92: Full monumental lock-in (sharp bridge in blurry base mist, clouds, 3 birds, WELCOME TO LAGOS, coords)
+    const topExit = easeOutCubic(clamp01((p - 0.06) / 0.34));
+    const teesDrift = easeOutQuad(clamp01(p / 0.38));
+    const teesFade = easeInOutSine(clamp01((p - 0.36) / 0.30));
 
-    const bridgeIn = easeInOutSine(clamp01((p - 0.06) / 0.64));
-    const cloudsIn = easeInOutSine(clamp01((p - 0.08) / 0.66));
-    const birdsLeftIn = easeInOutSine(clamp01((p - 0.14) / 0.64));
-    const birdsRightIn = easeInOutSine(clamp01((p - 0.16) / 0.64));
-    const wordmarkIn = easeOutCubic(clamp01((p - 0.24) / 0.46));
-    const coordsIn = easeOutCubic(clamp01((p - 0.50) / 0.26));
+    const bridgeIn = easeInOutSine(clamp01((p - 0.04) / 0.58));
+    const cloudsIn = easeInOutSine(clamp01((p - 0.04) / 0.56));
+    const birdsLeftIn = easeInOutSine(clamp01((p - 0.12) / 0.56));
+    const birdsRightIn = easeInOutSine(clamp01((p - 0.14) / 0.56));
+    const wordmarkIn = easeOutCubic(clamp01((p - 0.34) / 0.34));
+    const coordsIn = easeOutCubic(clamp01((p - 0.50) / 0.24));
     const horizonFade = easeOutCubic(clamp01((p - 0.88) / 0.12));
 
     // Gentle ambient sky life once clouds & birds enter
@@ -601,15 +603,18 @@ function animateLoop(now) {
       heroTop.style.pointerEvents = topOpacity < 0.25 ? 'none' : 'auto';
     }
 
-    // 10. TravelGo 3D Spinning Clothes lift smoothly upward and reach strict opacity 0 (zero ghosting!)
+    // 10. TravelGo 3D Spinning Clothes: stay crisp & visible while clouds enter and bridge rises halfway,
+    // then drift gently upward and fade cleanly out to strict opacity 0 (zero ghosting at full reveal!)
     if (heroTeesStage) {
-      const teesY = -teesExit * 250;
-      const teesScale = 1 - teesExit * 0.18;
-      const teesOpacity = Math.max(0, 1 - teesExit * 1.18);
+      const teesY = -teesDrift * 54 - teesFade * 140;
+      const teesScale = 1 - teesDrift * 0.04 - teesFade * 0.14;
+      const teesOpacity = Math.max(0, 1 - teesFade);
+      const teesBlur = teesFade * 2.5;
       heroTeesStage.style.transform = `translate3d(0, ${teesY.toFixed(1)}px, 0) scale(${teesScale.toFixed(3)})`;
       heroTeesStage.style.opacity = teesOpacity.toFixed(3);
+      heroTeesStage.style.filter = teesBlur > 0.08 ? `blur(${teesBlur.toFixed(2)}px)` : 'none';
       heroTeesStage.style.visibility = teesOpacity <= 0.005 ? 'hidden' : 'visible';
-      heroTeesStage.style.pointerEvents = teesOpacity < 0.25 ? 'none' : 'auto';
+      heroTeesStage.style.pointerEvents = teesOpacity < 0.35 ? 'none' : 'auto';
     }
 
     // 11. Coordinate Stamp fades in cleanly once the bridge locks into view
