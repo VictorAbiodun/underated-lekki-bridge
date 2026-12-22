@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Top Navigation -->
@@ -51,43 +51,67 @@
   </header>
 
   <main id="top">
-    <!-- Sticky Scroll-Choreographed Twilight Bridge Hero Runway -->
+    <!-- Sticky Scroll-Choreographed Clear Sky -> Rising Bridge + Incoming Clouds & Birds Hero -->
     <div class="hero-scroll-track" id="heroScrollTrack">
       <section class="hero" id="hero">
-        <!-- Plane 1: Clean Twilight Sky, Clouds & Soaring Birds -->
+        <!-- Plane 1: Pure Clear Blue Lagos Sky -->
         <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true"></div>
-        <div class="hero-atmosphere" aria-hidden="true"></div>
+        <div class="hero-top-scrim" aria-hidden="true"></div>
 
-        <div class="hero-top" id="heroTop">
-          <h1 class="hero-title">UNDERATED</h1>
-          <a href="#highway" class="pill-cta" id="newArrivalBtn">Explore Drop</a>
+        <!-- Full-Viewport Multi-Plane Sky, Clouds, Pylon & Birds Stage -->
+        <div class="hero-sky-stage" id="heroSkyStage" aria-hidden="true">
+          <!-- Incoming Left & Right Cloud Banks (slide in from left/right sides on scroll) -->
+          <div class="sky-sprite-layer clouds-left-layer" id="cloudsLeftLayer">
+            <img src="assets/clouds-left.png?v=1" alt="" class="sky-sprite-img" />
+          </div>
+          <div class="sky-sprite-layer clouds-right-layer" id="cloudsRightLayer">
+            <img src="assets/clouds-right.png?v=1" alt="" class="sky-sprite-img" />
+          </div>
+
+          <!-- Editorial Wordmark sandwiched between clouds and rising bridge pylon -->
+          <div class="originals-wordmark" id="originalsWordmark">WELCOME TO LAGOS</div>
+
+          <!-- Rising Lekki-Ikoyi Bridge Top / Twin Concrete Pylon -->
+          <div class="pylon-layer" id="pylonLayer">
+            <img
+              src="assets/bridge-pylon-v2.png?v=1"
+              alt="Lekki-Ikoyi Link Bridge twin concrete pylon rising into the Lagos sky"
+              class="pylon-img"
+            />
+          </div>
+
+          <!-- Incoming Left & Right Soaring Birds (swoop in from sides on scroll) -->
+          <div class="sky-sprite-layer birds-left-layer" id="birdsLeftLayer">
+            <img src="assets/birds-left.png?v=1" alt="" class="sky-sprite-img" />
+          </div>
+          <div class="sky-sprite-layer birds-right-layer" id="birdsRightLayer">
+            <img src="assets/birds-right.png?v=1" alt="" class="sky-sprite-img" />
+          </div>
+
+          <!-- Seamless dark horizon handoff that only appears near the end of hero scroll -->
+          <div class="hero-bottom-fade" id="heroBottomFade"></div>
         </div>
 
-        <!-- Exact TravelGo 3D Cylinder (perspective(500px), 1400px diameter arms, R=570px, 12 slots @ 30deg) -->
-        <div class="hero-tees-stage" id="heroTeesStage" aria-label="UNDERATED 3D Curved Drop Showcase">
-          <div class="travelgo-perspective-wrapper" id="travelgoWrapper">
-            <div class="travelgo-carousel">
-              <div class="travelgo-arms" id="travelgoArms">
-                <!-- 6 diameter arms (12 inward-facing UNDERATED garments at 30deg intervals) -->
+        <!-- Initial Opening State: Pure Clear Sky + UNDERATED + 3D Spinning Clothes -->
+        <div class="hero-opening-center">
+          <div class="hero-top" id="heroTop">
+            <h1 class="hero-title">UNDERATED</h1>
+            <a href="#highway" class="pill-cta" id="newArrivalBtn">Explore Drop</a>
+          </div>
+
+          <!-- Exact TravelGo 3D Cylinder (perspective(500px), 1400px diameter arms, R=570px, 12 slots @ 30deg) -->
+          <div class="hero-tees-stage" id="heroTeesStage" aria-label="UNDERATED 3D Curved Drop Showcase">
+            <div class="travelgo-perspective-wrapper" id="travelgoWrapper">
+              <div class="travelgo-carousel">
+                <div class="travelgo-arms" id="travelgoArms">
+                  <!-- 6 diameter arms (12 inward-facing UNDERATED garments at 30deg intervals) -->
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Planes 2 & 3: Glowing WELCOME TO LAGOS behind Independent Foreground Twin Pylon -->
-        <div class="hero-focal" id="heroFocal">
-          <div class="originals-wordmark" id="originalsWordmark" aria-hidden="true">WELCOME TO LAGOS</div>
-          <div class="pylon-layer" id="pylonLayer">
-            <img
-              src="assets/bridge-twilight-fg.png?v=2"
-              alt="Lekki-Ikoyi Link Bridge twin concrete tower illuminated in twilight gold"
-              class="pylon-img"
-            />
-            <div class="bridge-bottom-fade" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <!-- Coordinate Tag Revealed On Scroll Focus -->
+        <!-- Coordinate Tag Revealed On Bridge Focus -->
         <div class="bridge-coords" id="bridgeCoords">
           <span class="coords-dot" aria-hidden="true"></span>
           <span>6.4474° N, 3.4723° E — LEKKI–IKOYI LINK BRIDGE, LAGOS</span>
@@ -352,6 +376,6 @@
     </aside>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

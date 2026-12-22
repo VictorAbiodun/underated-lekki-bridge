@@ -387,10 +387,18 @@ function initTravelGo3DCarousel() {
   });
 }
 
-// Smooth 3-Plane Independent Scroll-Focus Choreography (Clean Twilight Sky + WELCOME TO LAGOS + Isolated Pylon)
+// Smooth Multi-Plane Scroll Choreography:
+// Opening (p = 0): Pure Clear Blue Sky + UNDERATED + 3D Spinning Clothes ONLY.
+// On Scroll (p = 0 -> 1): Clothes lift away while the Lekki-Ikoyi Bridge Top rises from below,
+// Left & Right Cloud Banks glide in from the sides, and Soaring Birds sweep in from both flanks!
 const heroScrollTrack = document.getElementById('heroScrollTrack');
 const heroBgLayer = document.getElementById('heroBgLayer');
+const cloudsLeftLayer = document.getElementById('cloudsLeftLayer');
+const cloudsRightLayer = document.getElementById('cloudsRightLayer');
+const birdsLeftLayer = document.getElementById('birdsLeftLayer');
+const birdsRightLayer = document.getElementById('birdsRightLayer');
 const pylonLayer = document.getElementById('pylonLayer');
+const heroBottomFade = document.getElementById('heroBottomFade');
 const heroTop = document.getElementById('heroTop');
 const heroTeesStage = document.getElementById('heroTeesStage');
 const originalsWordmark = document.getElementById('originalsWordmark');
@@ -442,6 +450,14 @@ function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
 }
 
+function easeOutQuad(t) {
+  return 1 - (1 - t) * (1 - t);
+}
+
+function easeInOutSine(t) {
+  return -(Math.cos(Math.PI * t) - 1) / 2;
+}
+
 function animateLoop(now) {
   const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
   lastFrameTime = now;
@@ -455,77 +471,148 @@ function animateLoop(now) {
     travelgoWrapper.style.transform = `perspective(500px) rotateY(${currentAngle.toFixed(3)}deg)`;
   }
 
-  const lerpK = Math.min(1, dt * 9);
+  const lerpK = Math.min(1, dt * 10);
   smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * lerpK;
   pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5);
   pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5);
 
   if (!prefersReducedMotion) {
     const p = smoothScrollProgress;
-    const topExit = easeOutCubic(clamp01(p / 0.48));
-    const teesExit = easeOutCubic(clamp01(p / 0.6));
-    const focusIn = easeOutCubic(clamp01(p / 0.68));
-    const settleOut = clamp01((p - 0.74) / 0.26);
+    const tSec = now * 0.001;
 
-    // 1. Plane 1: Clean Twilight Sky, Clouds & Soaring Birds (subtle cinema dolly + gentle mouse shift)
+    // Smooth, proportional scroll choreography:
+    // p = 0.00: Clear blue sky + 3D spinning clothes ONLY
+    // p = 0.30..0.45: Clothes rising out, bridge mouth rising from bottom, clouds & birds gliding halfway in from sides
+    // p = 0.72..0.90: Full monumental lock-in (bridge, clouds, birds, full-vibrancy WELCOME TO LAGOS, coords)
+    const topExit = easeOutCubic(clamp01(p / 0.36));
+    const teesExit = easeOutQuad(clamp01(p / 0.46));
+
+    const bridgeIn = easeInOutSine(clamp01((p - 0.06) / 0.64));
+    const cloudsIn = easeInOutSine(clamp01((p - 0.08) / 0.66));
+    const birdsLeftIn = easeInOutSine(clamp01((p - 0.14) / 0.64));
+    const birdsRightIn = easeInOutSine(clamp01((p - 0.16) / 0.64));
+    const wordmarkIn = easeOutCubic(clamp01((p - 0.24) / 0.46));
+    const coordsIn = easeOutCubic(clamp01((p - 0.50) / 0.26));
+    const horizonFade = easeOutCubic(clamp01((p - 0.88) / 0.12));
+
+    // Gentle ambient sky life once clouds & birds enter
+    const cloudDriftL = Math.sin(tSec * 0.65) * 6 * cloudsIn;
+    const cloudDriftR = Math.cos(tSec * 0.58) * 6 * cloudsIn;
+    const birdBobL = Math.sin(tSec * 1.35) * 5 * birdsLeftIn;
+    const birdBobR = Math.cos(tSec * 1.15 + 0.8) * 5 * birdsRightIn;
+
+    // 1. Plane 1: Pure Clear Blue Sky (subtle cinema dolly + gentle mouse shift)
     if (heroBgLayer) {
-      const bgScale = 1 + focusIn * 0.10;
-      const bgY = -focusIn * 18 + pointer.y * -6;
-      const bgX = pointer.x * -8;
+      const bgScale = 1 + bridgeIn * 0.07;
+      const bgY = -bridgeIn * 14 + pointer.y * -5;
+      const bgX = pointer.x * -6;
       heroBgLayer.style.transform = `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`;
     }
 
-    // 2. Plane 2: WELCOME TO LAGOS sandwiched cleanly BETWEEN sky & foreground pylon
+    // 2. Left Cloud Bank: glides smoothly IN from the LEFT side
+    if (cloudsLeftLayer) {
+      const xVw = -58 * (1 - cloudsIn);
+      const yPx = 28 * (1 - cloudsIn) + cloudDriftL + pointer.y * 4;
+      const pxShift = pointer.x * 10;
+      const scale = 1.04 - 0.04 * cloudsIn;
+      const opacity = clamp01(cloudsIn * 1.5);
+      cloudsLeftLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      cloudsLeftLayer.style.opacity = opacity.toFixed(3);
+    }
+
+    // 3. Right Cloud Bank: glides smoothly IN from the RIGHT side
+    if (cloudsRightLayer) {
+      const xVw = 58 * (1 - cloudsIn);
+      const yPx = 32 * (1 - cloudsIn) + cloudDriftR + pointer.y * 5;
+      const pxShift = pointer.x * 12;
+      const scale = 1.04 - 0.04 * cloudsIn;
+      const opacity = clamp01(cloudsIn * 1.5);
+      cloudsRightLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      cloudsRightLayer.style.opacity = opacity.toFixed(3);
+    }
+
+    // 4. WELCOME TO LAGOS: rises cleanly behind the bridge top & between the clouds (full vibrant red!)
     if (originalsWordmark) {
-      const origY = 28 - focusIn * 84 + pointer.y * 8;
+      const origY = 74 * (1 - wordmarkIn) - wordmarkIn * 14 + pointer.y * 7;
       const origX = pointer.x * 14;
-      const origScale = 0.84 + focusIn * 0.30;
-      const origOpacity = (0.58 + focusIn * 0.42) * (1 - settleOut * 0.32);
+      const origScale = 0.86 + wordmarkIn * 0.18;
+      const origOpacity = wordmarkIn * (1 - horizonFade * 0.25);
       originalsWordmark.style.transform = `translate3d(calc(-50% + ${origX.toFixed(1)}px), ${origY.toFixed(1)}px, 0) scale(${origScale.toFixed(3)})`;
       originalsWordmark.style.opacity = origOpacity.toFixed(3);
     }
 
-    // 3. Plane 3: Independent Foreground Lekki-Ikoyi Twin Pylon (rises, scales up & rack-focuses sharp!)
+    // 5. Bridge Top / Lekki-Ikoyi Twin Pylon: rises straight up from the bottom edge!
     if (pylonLayer) {
-      const pyY = 52 - focusIn * 78 + pointer.y * 10;
-      const pyX = pointer.x * 20;
-      const pyScale = 0.86 + focusIn * 0.30;
-      const blurPx = (1 - focusIn) * 2.4;
-      const bright = (0.94 + focusIn * 0.28) * (1 - settleOut * 0.22);
-      const contrast = 1.02 + focusIn * 0.08;
-      pylonLayer.style.transform = `translate3d(${pyX.toFixed(1)}px, ${pyY.toFixed(1)}px, 0) scale(${pyScale.toFixed(3)})`;
-      pylonLayer.style.filter = `blur(${blurPx.toFixed(2)}px) brightness(${bright.toFixed(3)}) contrast(${contrast.toFixed(3)})`;
+      const pyYPct = 104 * (1 - bridgeIn);
+      const pyX = pointer.x * 18;
+      const pyYMouse = pointer.y * 8;
+      const pyScale = 0.90 + bridgeIn * 0.13;
+      const blurPx = (1 - bridgeIn) * 2.2;
+      const pyOpacity = clamp01(bridgeIn * 2.4);
+      pylonLayer.style.transform = `translate3d(${pyX.toFixed(1)}px, calc(${pyYPct.toFixed(2)}% + ${pyYMouse.toFixed(1)}px), 0) scale(${pyScale.toFixed(3)})`;
+      pylonLayer.style.opacity = pyOpacity.toFixed(3);
+      pylonLayer.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
     }
 
-    // 3. Headline + CTA glide upward and clear
+    // 6. Left Soaring Birds: swoop IN from LEFT, positioned cleanly below the fixed header bar
+    if (birdsLeftLayer) {
+      const xVw = -66 * (1 - birdsLeftIn);
+      const yPx = 38 - 32 * (1 - birdsLeftIn) + birdBobL + pointer.y * 12;
+      const rot = -7 * (1 - birdsLeftIn);
+      const pxShift = pointer.x * 24;
+      const opacity = clamp01(birdsLeftIn * 1.7);
+      birdsLeftLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      birdsLeftLayer.style.opacity = opacity.toFixed(3);
+    }
+
+    // 7. Right Soaring Bird: swoops IN from RIGHT, resting +76px down so wings stay 100% clear of navbar!
+    if (birdsRightLayer) {
+      const xVw = 62 * (1 - birdsRightIn);
+      const yPx = 76 - 36 * (1 - birdsRightIn) + birdBobR + pointer.y * 14;
+      const rot = 7 * (1 - birdsRightIn);
+      const pxShift = pointer.x * 26;
+      const opacity = clamp01(birdsRightIn * 1.7);
+      birdsRightLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      birdsRightLayer.style.opacity = opacity.toFixed(3);
+    }
+
+    // 8. Seamless dark horizon fade ONLY at the very end of the hero track into the storefront
+    if (heroBottomFade) {
+      heroBottomFade.style.opacity = (horizonFade * 0.94).toFixed(3);
+    }
+
+    // 9. Opening Headline + CTA glide upward and completely clear
     if (heroTop) {
-      const topY = -topExit * 115;
+      const topY = -topExit * 145;
       const topScale = 1 - topExit * 0.08;
-      const topOpacity = 1 - topExit * 0.96;
+      const topOpacity = Math.max(0, 1 - topExit * 1.15);
       heroTop.style.transform = `translate3d(0, ${topY.toFixed(1)}px, 0) scale(${topScale.toFixed(3)})`;
       heroTop.style.opacity = topOpacity.toFixed(3);
+      heroTop.style.visibility = topOpacity <= 0.005 ? 'hidden' : 'visible';
       heroTop.style.pointerEvents = topOpacity < 0.25 ? 'none' : 'auto';
     }
 
-    // 4. TravelGo 3D Cylinder lifts gracefully away with scroll momentum
+    // 10. TravelGo 3D Spinning Clothes lift smoothly upward and reach strict opacity 0 (zero ghosting!)
     if (heroTeesStage) {
-      const teesY = -teesExit * 145;
-      const teesScale = 1 - teesExit * 0.14;
-      const teesOpacity = 1 - teesExit * 0.86;
+      const teesY = -teesExit * 250;
+      const teesScale = 1 - teesExit * 0.18;
+      const teesOpacity = Math.max(0, 1 - teesExit * 1.18);
       heroTeesStage.style.transform = `translate3d(0, ${teesY.toFixed(1)}px, 0) scale(${teesScale.toFixed(3)})`;
       heroTeesStage.style.opacity = teesOpacity.toFixed(3);
+      heroTeesStage.style.visibility = teesOpacity <= 0.005 ? 'hidden' : 'visible';
       heroTeesStage.style.pointerEvents = teesOpacity < 0.25 ? 'none' : 'auto';
     }
 
-    // 5. Coordinate Stamp reveals cleanly during bridge focus
+    // 11. Coordinate Stamp fades in cleanly once the bridge locks into view
     if (bridgeCoords) {
-      const coordOpacity = (0.35 + focusIn * 0.65) * (1 - settleOut);
+      const coordOpacity = coordsIn * (1 - horizonFade * 0.85);
       bridgeCoords.style.opacity = coordOpacity.toFixed(3);
+      bridgeCoords.style.transform = `translate3d(0, ${(12 * (1 - coordsIn)).toFixed(1)}px, 0)`;
     }
 
-    // 6. Scroll Cue fades away on scroll
+    // 12. Scroll Cue fades away immediately on scroll
     if (scrollCue) {
-      const cueOpacity = 1 - clamp01(p / 0.12);
+      const cueOpacity = 1 - clamp01(p / 0.10);
       scrollCue.style.opacity = cueOpacity.toFixed(3);
       scrollCue.style.transform = `translate3d(0, ${(p * 40).toFixed(1)}px, 0)`;
     }
