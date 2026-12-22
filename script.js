@@ -6,8 +6,9 @@ const PRODUCTS = [
     subtitle: '240 GSM • Lekki-Ikoyi Drop',
     price_ngn: 15000,
     collection: 'tees',
-    image: 'assets/underated/highway-piece.png',
-    gallery: ['assets/underated/highway-piece.png', 'assets/bridge-aerial.jpg'],
+    image: 'assets/underated/highway-piece.webp',
+    heroImage: 'assets/underated/hero-highway-piece.webp',
+    gallery: ['assets/underated/highway-piece.webp', 'assets/bridge-aerial.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -19,8 +20,9 @@ const PRODUCTS = [
     subtitle: '240 GSM • Mineral Indigo',
     price_ngn: 15000,
     collection: 'tees',
-    image: 'assets/underated/timeless-blue.png',
-    gallery: ['assets/underated/timeless-blue.png'],
+    image: 'assets/underated/timeless-blue.webp',
+    heroImage: 'assets/underated/hero-timeless-blue.webp',
+    gallery: ['assets/underated/timeless-blue.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -32,8 +34,9 @@ const PRODUCTS = [
     subtitle: '240 GSM • Jet Black',
     price_ngn: 15000,
     collection: 'tees',
-    image: 'assets/underated/armed-camo.png',
-    gallery: ['assets/underated/armed-camo.png', 'assets/underated/slide-7.webp'],
+    image: 'assets/underated/armed-camo.webp',
+    heroImage: 'assets/underated/hero-armed-camo.webp',
+    gallery: ['assets/underated/armed-camo.webp', 'assets/underated/slide-7.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -45,8 +48,9 @@ const PRODUCTS = [
     subtitle: '240 GSM • Optic White',
     price_ngn: 15000,
     collection: 'tees',
-    image: 'assets/underated/dangerous-pink-camo.png',
-    gallery: ['assets/underated/dangerous-pink-camo.png', 'assets/underated/slide-8.webp'],
+    image: 'assets/underated/dangerous-pink-camo.webp',
+    heroImage: 'assets/underated/hero-dangerous-pink-camo.webp',
+    gallery: ['assets/underated/dangerous-pink-camo.webp', 'assets/underated/slide-8.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -58,8 +62,9 @@ const PRODUCTS = [
     subtitle: '240 GSM • Essential Black',
     price_ngn: 10000,
     collection: 'tees',
-    image: 'assets/underated/state-logo.png',
-    gallery: ['assets/underated/state-logo.png'],
+    image: 'assets/underated/state-logo.webp',
+    heroImage: 'assets/underated/hero-state-logo.webp',
+    gallery: ['assets/underated/state-logo.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -71,8 +76,9 @@ const PRODUCTS = [
     subtitle: 'Technical Mesh • Lagos NG',
     price_ngn: 25000,
     collection: 'jerseys',
-    image: 'assets/underated/street-swag.png',
-    gallery: ['assets/underated/street-swag.png'],
+    image: 'assets/underated/street-swag.webp',
+    heroImage: 'assets/underated/hero-street-swag.webp',
+    gallery: ['assets/underated/street-swag.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -84,8 +90,9 @@ const PRODUCTS = [
     subtitle: 'Double-Sleeve • Chrome Tribal',
     price_ngn: 20000,
     collection: 'longsleeves',
-    image: 'assets/underated/cuffs-longsleeve.png',
-    gallery: ['assets/underated/cuffs-longsleeve.png'],
+    image: 'assets/underated/cuffs-longsleeve.webp',
+    heroImage: 'assets/underated/hero-cuffs-longsleeve.webp',
+    gallery: ['assets/underated/cuffs-longsleeve.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -97,8 +104,9 @@ const PRODUCTS = [
     subtitle: '240 GSM • Acid Charcoal',
     price_ngn: 15000,
     collection: 'tees',
-    image: 'assets/underated/timeless-black.png',
-    gallery: ['assets/underated/timeless-black.png'],
+    image: 'assets/underated/timeless-black.webp',
+    heroImage: 'assets/underated/hero-timeless-black.webp',
+    gallery: ['assets/underated/timeless-black.webp'],
     isEditorial: false,
     sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
     description:
@@ -342,10 +350,10 @@ function initTravelGo3DCarousel() {
     return `
       <div class="travelgo-arm" style="transform: rotateY(${armDeg}deg);">
         <button type="button" class="travelgo-card card-left" data-product-id="${leftProduct.id}" aria-label="View ${leftProduct.title}">
-          <img src="${leftProduct.image}" alt="${leftProduct.title}" draggable="false" />
+          <img src="${leftProduct.heroImage || leftProduct.image}" alt="${leftProduct.title}" draggable="false" decoding="async" />
         </button>
         <button type="button" class="travelgo-card card-right" data-product-id="${rightProduct.id}" aria-label="View ${rightProduct.title}">
-          <img src="${rightProduct.image}" alt="${rightProduct.title}" draggable="false" />
+          <img src="${rightProduct.heroImage || rightProduct.image}" alt="${rightProduct.title}" draggable="false" decoding="async" />
         </button>
       </div>
     `;
@@ -414,6 +422,8 @@ const oceanBackLayer = document.getElementById('oceanBackLayer');
 const oceanLeftLayer = document.getElementById('oceanLeftLayer');
 const oceanRightLayer = document.getElementById('oceanRightLayer');
 const pylonLayer = document.getElementById('pylonLayer');
+const pylonSharpImg = document.getElementById('pylonSharpImg');
+const pylonBlurImg = document.getElementById('pylonBlurImg');
 const heroBottomMist = document.getElementById('heroBottomMist');
 const heroTop = document.getElementById('heroTop');
 const heroTeesStage = document.getElementById('heroTeesStage');
@@ -426,6 +436,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let targetScrollProgress = 0;
 let smoothScrollProgress = 0;
 let lastRawScrollY = window.scrollY;
+let heroInView = true;
 const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
 
 function computeTargetScrollProgress() {
@@ -433,12 +444,14 @@ function computeTargetScrollProgress() {
   siteHeader.classList.toggle('scrolled', y > 32);
 
   if (!heroScrollTrack) return;
-  const maxTrackScroll = Math.max(1, heroScrollTrack.offsetHeight - window.innerHeight);
+  const trackH = heroScrollTrack.offsetHeight;
+  heroInView = y < trackH + 140;
+  const maxTrackScroll = Math.max(1, trackH - window.innerHeight);
   targetScrollProgress = Math.max(0, Math.min(1, y / maxTrackScroll));
 
   const deltaY = y - lastRawScrollY;
   lastRawScrollY = y;
-  if (!isDragging && Math.abs(deltaY) < 260 && y < heroScrollTrack.offsetHeight) {
+  if (!isDragging && Math.abs(deltaY) < 260 && y < trackH) {
     targetAngle += deltaY * 0.045;
   }
 }
@@ -478,13 +491,21 @@ function animateLoop(now) {
   const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
   lastFrameTime = now;
 
+  // Pause hero/3D GPU updates completely when scrolled past the hero or tab is hidden!
+  if (document.hidden || !heroInView) {
+    requestAnimationFrame(animateLoop);
+    return;
+  }
+
   if (autoSpinActive && !isDragging) {
     targetAngle += dt * AUTO_ROTATE_DEG_PER_SEC;
   }
 
   currentAngle += (targetAngle - currentAngle) * Math.min(1, dt * 8.5);
   const isMobileViewport = window.innerWidth <= 768;
-  if (travelgoWrapper) {
+  // Skip spinning the 3D cylinder once the garments have completely faded out (zero wasted 3D GPU compositing!)
+  const teesVisible = smoothScrollProgress < 0.68 || prefersReducedMotion;
+  if (travelgoWrapper && teesVisible) {
     const persp = isMobileViewport ? 825 : 812;
     travelgoWrapper.style.transform = `perspective(${persp}px) rotateY(${currentAngle.toFixed(3)}deg)`;
   }
@@ -590,20 +611,26 @@ function animateLoop(now) {
       originalsWordmark.style.opacity = origOpacity.toFixed(3);
     }
 
-    // 5. Bridge Top / Lekki-Ikoyi Twin Pylon:
-    // At p=0: tip peeks clearly up at bottom center softly out-of-focus (blur 7px).
-    // On scroll: rises smoothly into full height (0%) while clearing razor-sharp (blur 0px)!
+    // 5. Bridge Top / Lekki-Ikoyi Twin Pylon (ZERO live GPU filter: blur()! Pure pre-baked opacity crossfade!)
     if (pylonLayer) {
       const pyStartPct = isMobile ? 38 : 64;
       const pyYPct = pyStartPct * (1 - bridgeIn);
       const pyX = pointer.x * (isMobile ? 6 : 16);
-      const pyYMouse = Math.max(0, pointer.y * 6); // never lifts bottom edge upward into view
+      const pyYMouse = Math.max(0, pointer.y * 6);
       const pyScale = (isMobile ? 0.92 : 0.90) + bridgeIn * (isMobile ? 0.10 : 0.14);
-      const blurPx = Math.pow(1 - bridgeIn, 1.35) * (isMobile ? 6.2 : 7.2);
       const pyOpacity = 0.92 + bridgeIn * 0.08;
       pylonLayer.style.transform = `translate3d(${pyX.toFixed(1)}px, calc(${pyYPct.toFixed(2)}% + ${pyYMouse.toFixed(1)}px), 0) scale(${pyScale.toFixed(3)})`;
       pylonLayer.style.opacity = pyOpacity.toFixed(3);
-      pylonLayer.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+
+      const blurMix = Math.pow(1 - bridgeIn, 1.25);
+      if (pylonBlurImg) {
+        pylonBlurImg.style.opacity = blurMix.toFixed(3);
+        pylonBlurImg.style.visibility = blurMix <= 0.008 ? 'hidden' : 'visible';
+      }
+      if (pylonSharpImg) {
+        const sharpMix = clamp01(1 - blurMix * 0.92);
+        pylonSharpImg.style.opacity = sharpMix.toFixed(3);
+      }
     }
 
     // 6. Left Soaring Birds: swoop IN from LEFT, positioned cleanly below the fixed header bar
@@ -694,16 +721,13 @@ function animateLoop(now) {
       heroTop.style.pointerEvents = topOpacity < 0.25 ? 'none' : 'auto';
     }
 
-    // 10. TravelGo 3D Spinning Clothes: stay crisp & visible while clouds enter and bridge rises halfway,
-    // then drift gently upward and fade cleanly out to strict opacity 0 (zero ghosting at full reveal!)
+    // 10. TravelGo 3D Spinning Clothes: pure GPU transform + opacity ONLY (ZERO filter: blur() texture flattening!)
     if (heroTeesStage) {
       const teesY = -teesDrift * 54 - teesFade * 140;
       const teesScale = 1 - teesDrift * 0.04 - teesFade * 0.14;
       const teesOpacity = Math.max(0, 1 - teesFade);
-      const teesBlur = teesFade * 2.5;
       heroTeesStage.style.transform = `translate3d(0, ${teesY.toFixed(1)}px, 0) scale(${teesScale.toFixed(3)})`;
       heroTeesStage.style.opacity = teesOpacity.toFixed(3);
-      heroTeesStage.style.filter = teesBlur > 0.08 ? `blur(${teesBlur.toFixed(2)}px)` : 'none';
       heroTeesStage.style.visibility = teesOpacity <= 0.005 ? 'hidden' : 'visible';
       heroTeesStage.style.pointerEvents = teesOpacity < 0.35 ? 'none' : 'auto';
     }

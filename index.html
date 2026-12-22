@@ -7,14 +7,17 @@
   <meta name="description" content="UNDERATED Lagos — The Highway Edition inspired by the Lekki-Ikoyi Link Bridge. Heavyweight 240+ GSM streetwear forged in Mainland Lagos." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/sky-clear.webp?v=1" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/bridge-pylon-blur.webp?v=1" />
+  <link rel="preload" as="image" href="assets/bridge-pylon-v2.webp?v=1" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <!-- Top Navigation -->
   <header class="site-header" id="siteHeader">
     <a href="#top" class="brand-logo-link" aria-label="UNDERATED Home">
-      <img src="assets/underated/underated-logo.png" alt="UNDERATED" class="brand-logo-img" />
+      <img src="assets/underated/underated-logo.webp?v=1" alt="UNDERATED" class="brand-logo-img" decoding="async" fetchpriority="high" />
     </a>
 
     <nav class="main-nav" aria-label="Primary Navigation">
@@ -63,22 +66,22 @@
           <!-- Airy Ambient Starter Clouds visible immediately on the opening hero sky -->
           <div class="sky-sprite-layer clouds-ambient-layer" id="cloudsAmbientLayer">
             <picture class="sky-sprite-picture">
-              <source media="(max-width: 768px)" srcset="assets/clouds-ambient-mobile.png?v=1" />
-              <img src="assets/clouds-ambient.png?v=1" alt="" class="sky-sprite-img" />
+              <source media="(max-width: 768px)" srcset="assets/clouds-ambient-mobile.webp?v=1" />
+              <img src="assets/clouds-ambient.webp?v=1" alt="" class="sky-sprite-img" decoding="async" fetchpriority="high" />
             </picture>
           </div>
 
           <!-- Incoming Left & Right Cloud Banks (slide in from left/right sides on scroll) -->
           <div class="sky-sprite-layer clouds-left-layer" id="cloudsLeftLayer">
             <picture class="sky-sprite-picture">
-              <source media="(max-width: 768px)" srcset="assets/clouds-left-mobile.png?v=1" />
-              <img src="assets/clouds-left.png?v=1" alt="" class="sky-sprite-img" />
+              <source media="(max-width: 768px)" srcset="assets/clouds-left-mobile.webp?v=1" />
+              <img src="assets/clouds-left.webp?v=1" alt="" class="sky-sprite-img" decoding="async" />
             </picture>
           </div>
           <div class="sky-sprite-layer clouds-right-layer" id="cloudsRightLayer">
             <picture class="sky-sprite-picture">
-              <source media="(max-width: 768px)" srcset="assets/clouds-right-mobile.png?v=1" />
-              <img src="assets/clouds-right.png?v=1" alt="" class="sky-sprite-img" />
+              <source media="(max-width: 768px)" srcset="assets/clouds-right-mobile.webp?v=1" />
+              <img src="assets/clouds-right.webp?v=1" alt="" class="sky-sprite-img" decoding="async" />
             </picture>
           </div>
 
@@ -87,38 +90,51 @@
 
           <!-- Distant Lagos Lagoon Back Swell (behind the concrete bridge legs for 3D depth) -->
           <div class="ocean-wave-layer ocean-back-layer" id="oceanBackLayer">
-            <img src="assets/ocean-back.png?v=3" alt="" class="ocean-wave-img" />
+            <img src="assets/ocean-back.webp?v=1" alt="" class="ocean-wave-img" decoding="async" />
           </div>
 
-          <!-- Rising Lekki-Ikoyi Bridge Top / Twin Concrete Pylon -->
+          <!-- Rising Lekki-Ikoyi Bridge Top / Twin Concrete Pylon (zero-GPU-cost pre-baked blur -> sharp opacity crossfade) -->
           <div class="pylon-layer" id="pylonLayer">
-            <img
-              src="assets/bridge-pylon-v2.png?v=1"
-              alt="Lekki-Ikoyi Link Bridge twin concrete pylon rising into the Lagos sky"
-              class="pylon-img"
-            />
+            <div class="pylon-stack">
+              <img
+                src="assets/bridge-pylon-v2.webp?v=1"
+                alt="Lekki-Ikoyi Link Bridge twin concrete pylon rising into the Lagos sky"
+                class="pylon-img pylon-sharp"
+                id="pylonSharpImg"
+                decoding="async"
+                fetchpriority="high"
+              />
+              <img
+                src="assets/bridge-pylon-blur.webp?v=1"
+                alt=""
+                class="pylon-img pylon-blur"
+                id="pylonBlurImg"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
           </div>
 
           <!-- Incoming Left & Right Soaring Birds (swoop in from sides on scroll) -->
           <div class="sky-sprite-layer birds-left-layer" id="birdsLeftLayer">
             <picture class="sky-sprite-picture">
-              <source media="(max-width: 768px)" srcset="assets/birds-left-mobile.png?v=1" />
-              <img src="assets/birds-left.png?v=1" alt="" class="sky-sprite-img" />
+              <source media="(max-width: 768px)" srcset="assets/birds-left-mobile.webp?v=1" />
+              <img src="assets/birds-left.webp?v=1" alt="" class="sky-sprite-img" decoding="async" />
             </picture>
           </div>
           <div class="sky-sprite-layer birds-right-layer" id="birdsRightLayer">
             <picture class="sky-sprite-picture">
-              <source media="(max-width: 768px)" srcset="assets/birds-right-mobile.png?v=1" />
-              <img src="assets/birds-right.png?v=1" alt="" class="sky-sprite-img" />
+              <source media="(max-width: 768px)" srcset="assets/birds-right-mobile.webp?v=1" />
+              <img src="assets/birds-right.webp?v=1" alt="" class="sky-sprite-img" decoding="async" />
             </picture>
           </div>
 
           <!-- Fluid Left & Right Ocean Waves that rush in from both sides and merge around the bridge base -->
           <div class="ocean-wave-layer ocean-left-layer" id="oceanLeftLayer">
-            <img src="assets/ocean-left.png?v=3" alt="" class="ocean-wave-img" />
+            <img src="assets/ocean-left.webp?v=1" alt="" class="ocean-wave-img" decoding="async" />
           </div>
           <div class="ocean-wave-layer ocean-right-layer" id="oceanRightLayer">
-            <img src="assets/ocean-right.png?v=3" alt="" class="ocean-wave-img" />
+            <img src="assets/ocean-right.webp?v=1" alt="" class="ocean-wave-img" decoding="async" />
           </div>
 
           <!-- Soft Opening Base Mist + Seamless Bottom Black Floor -->
@@ -166,9 +182,10 @@
       <div class="highway-grid">
         <div class="highway-photo-panel reveal-on-scroll">
           <img
-            src="assets/bridge-aerial.jpg"
+            src="assets/bridge-aerial.webp?v=1"
             alt="Aerial view of the Lekki-Ikoyi Link Bridge in Lagos, Nigeria"
             loading="lazy"
+            decoding="async"
           />
           <div class="highway-photo-caption">
             <span class="caption-kicker">ARCHITECTURAL REFERENCE</span>
@@ -185,7 +202,7 @@
           </p>
 
           <div class="highway-preview-box">
-            <img src="assets/underated/highway-piece.png" alt="UNDERATED Highway Piece Tee" />
+            <img src="assets/underated/highway-piece.webp?v=1" alt="UNDERATED Highway Piece Tee" loading="lazy" decoding="async" />
           </div>
 
           <div class="highway-actions">
@@ -413,6 +430,6 @@
     </aside>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
