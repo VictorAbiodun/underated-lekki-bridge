@@ -482,7 +482,7 @@ function animateLoop(now) {
   currentAngle += (targetAngle - currentAngle) * Math.min(1, dt * 8.5);
   const isMobileViewport = window.innerWidth <= 768;
   if (travelgoWrapper) {
-    const persp = isMobileViewport ? 660 : 650;
+    const persp = isMobileViewport ? 825 : 812;
     travelgoWrapper.style.transform = `perspective(${persp}px) rotateY(${currentAngle.toFixed(3)}deg)`;
   }
 

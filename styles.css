@@ -176,7 +176,7 @@ a {
   height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
-  padding-top: clamp(72px, 10vh, 108px);
+  padding-top: clamp(64px, 8.5vh, 96px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -370,7 +370,7 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   pointer-events: none;
 }
 
@@ -423,12 +423,12 @@ a {
   border-color: var(--text-white);
 }
 
-/* Exact TravelGo 3D Cylinder Carousel (proportionally scaled 1.3x: larger shirts WITH the exact original airy blue-sky spacing!) */
+/* Exact TravelGo 3D Cylinder Carousel (proportionally scaled +25%: bold larger shirts WITH generous open blue-sky spacing!) */
 .hero-tees-stage {
   position: relative;
   z-index: 15;
   width: 100%;
-  height: clamp(265px, 36vh, 330px);
+  height: clamp(295px, 41vh, 385px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -438,15 +438,15 @@ a {
 }
 
 .travelgo-perspective-wrapper {
-  width: 1400px;
-  height: 310px;
+  width: 1500px;
+  height: 388px;
   flex: none;
   position: relative;
   transform-style: preserve-3d;
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
-  transform: perspective(650px) rotateY(0deg);
+  transform: perspective(812px) rotateY(0deg);
   will-change: transform;
 }
 
@@ -455,8 +455,8 @@ a {
 }
 
 .travelgo-carousel {
-  width: 1400px;
-  height: 310px;
+  width: 1500px;
+  height: 388px;
   position: relative;
   display: flex;
   flex-flow: row;
@@ -468,7 +468,7 @@ a {
 
 .travelgo-arms {
   width: 1px;
-  height: 310px;
+  height: 388px;
   position: relative;
   flex: 1 0 0;
   display: flex;
@@ -481,10 +481,10 @@ a {
 
 .travelgo-arm {
   position: absolute;
-  top: calc(50% - 155px);
-  left: calc(50% - 910px);
-  width: 1820px;
-  height: 310px;
+  top: calc(50% - 194px);
+  left: calc(50% - 1137.5px);
+  width: 2275px;
+  height: 388px;
   display: flex;
   flex-flow: row;
   flex: none;
@@ -496,8 +496,8 @@ a {
 }
 
 .travelgo-card {
-  width: 338px;
-  height: 351px;
+  width: 422px;
+  height: 438px;
   flex: none;
   position: relative;
   display: flex;
@@ -507,7 +507,7 @@ a {
   -webkit-backface-visibility: hidden;
   will-change: transform;
   pointer-events: auto;
-  filter: drop-shadow(0 18px 24px rgba(3, 24, 62, 0.48));
+  filter: drop-shadow(0 20px 28px rgba(3, 24, 62, 0.48));
   transition: filter 0.25s ease;
 }
 
@@ -1666,29 +1666,29 @@ a {
     font-size: 0.72rem;
   }
   .hero-tees-stage {
-    height: clamp(232px, 30dvh, 275px);
+    height: clamp(265px, 34dvh, 325px);
   }
   .travelgo-perspective-wrapper {
-    width: 1260px;
-    height: 270px;
-    transform: perspective(660px) rotateY(0deg);
+    width: 1360px;
+    height: 338px;
+    transform: perspective(825px) rotateY(0deg);
   }
   .travelgo-carousel {
-    width: 1260px;
-    height: 270px;
+    width: 1360px;
+    height: 338px;
   }
   .travelgo-arms {
-    height: 270px;
+    height: 338px;
   }
   .travelgo-arm {
-    top: calc(50% - 135px);
-    left: calc(50% - 830px);
-    width: 1660px;
-    height: 270px;
+    top: calc(50% - 169px);
+    left: calc(50% - 1037.5px);
+    width: 2075px;
+    height: 338px;
   }
   .travelgo-card {
-    width: 290px;
-    height: 304px;
+    width: 362px;
+    height: 380px;
   }
   .pylon-layer {
     bottom: -24px;
