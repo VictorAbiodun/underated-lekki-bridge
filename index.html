@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNDERATED — The Highway Edition | Lekki–Ikoyi, Lagos</title>
+  <meta name="description" content="UNDERATED Lagos — The Highway Edition inspired by the Lekki-Ikoyi Link Bridge. Heavyweight 240+ GSM streetwear forged in Mainland Lagos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand-logo-link" aria-label="UNDERATED Home">
+      <img src="assets/underated/underated-logo.png" alt="UNDERATED" class="brand-logo-img" />
+    </a>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="#highway" class="nav-link">
+        <span>Highway Drop</span>
+        <span class="nav-glow" aria-hidden="true"></span>
+      </a>
+      <a href="#featured" class="nav-link active" data-filter="all">
+        <span>Shop</span>
+        <span class="nav-glow" aria-hidden="true"></span>
+      </a>
+      <a href="#featured" class="nav-link" data-filter="tees">
+        <span>Tees</span>
+        <span class="nav-glow" aria-hidden="true"></span>
+      </a>
+      <a href="#featured" class="nav-link" data-filter="jerseys">
+        <span>Jerseys</span>
+        <span class="nav-glow" aria-hidden="true"></span>
+      </a>
+      <a href="#featured" class="nav-link" data-filter="longsleeves">
+        <span>Longsleeves</span>
+        <span class="nav-glow" aria-hidden="true"></span>
+      </a>
+      <a href="#lookbook" class="nav-link">
+        <span>Lookbook</span>
+        <span class="nav-glow" aria-hidden="true"></span>
+      </a>
+    </nav>
+
+    <button class="bag-trigger" id="bagTrigger" aria-label="Open shopping cart">
+      <span>Cart</span>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Sticky Scroll-Choreographed Twilight Bridge Hero Runway -->
+    <div class="hero-scroll-track" id="heroScrollTrack">
+      <section class="hero" id="hero">
+        <!-- Plane 1: Clean Twilight Sky, Clouds & Soaring Birds -->
+        <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true"></div>
+        <div class="hero-atmosphere" aria-hidden="true"></div>
+
+        <div class="hero-top" id="heroTop">
+          <h1 class="hero-title">UNDERATED</h1>
+          <a href="#highway" class="pill-cta" id="newArrivalBtn">Explore Drop</a>
+        </div>
+
+        <!-- Exact TravelGo 3D Cylinder (perspective(500px), 1400px diameter arms, R=570px, 12 slots @ 30deg) -->
+        <div class="hero-tees-stage" id="heroTeesStage" aria-label="UNDERATED 3D Curved Drop Showcase">
+          <div class="travelgo-perspective-wrapper" id="travelgoWrapper">
+            <div class="travelgo-carousel">
+              <div class="travelgo-arms" id="travelgoArms">
+                <!-- 6 diameter arms (12 inward-facing UNDERATED garments at 30deg intervals) -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planes 2 & 3: Glowing WELCOME TO LAGOS behind Independent Foreground Twin Pylon -->
+        <div class="hero-focal" id="heroFocal">
+          <div class="originals-wordmark" id="originalsWordmark" aria-hidden="true">WELCOME TO LAGOS</div>
+          <div class="pylon-layer" id="pylonLayer">
+            <img
+              src="assets/bridge-twilight-fg.png?v=2"
+              alt="Lekki-Ikoyi Link Bridge twin concrete tower illuminated in twilight gold"
+              class="pylon-img"
+            />
+            <div class="bridge-bottom-fade" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Coordinate Tag Revealed On Scroll Focus -->
+        <div class="bridge-coords" id="bridgeCoords">
+          <span class="coords-dot" aria-hidden="true"></span>
+          <span>6.4474° N, 3.4723° E — LEKKI–IKOYI LINK BRIDGE, LAGOS</span>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <span>Scroll</span>
+          <i class="scroll-cue-line"></i>
+        </div>
+      </section>
+    </div>
+
+    <!-- Flagship Split Feature: The Bridge / The Garment -->
+    <section class="highway-feature" id="highway">
+      <div class="highway-grid">
+        <div class="highway-photo-panel reveal-on-scroll">
+          <img
+            src="assets/bridge-aerial.jpg"
+            alt="Aerial view of the Lekki-Ikoyi Link Bridge in Lagos, Nigeria"
+            loading="lazy"
+          />
+          <div class="highway-photo-caption">
+            <span class="caption-kicker">ARCHITECTURAL REFERENCE</span>
+            <p>Lekki–Ikoyi Link Bridge • 1.36 km Cable-Stayed Crossing</p>
+          </div>
+        </div>
+
+        <div class="highway-garment-panel reveal-on-scroll">
+          <span class="section-kicker">FLAGSHIP BRIDGE DROP</span>
+          <h2 class="highway-title">Highway Piece Tee</h2>
+          <p class="highway-price">₦15,000</p>
+          <p class="highway-desc">
+            Heavyweight 240 GSM boxy cotton tee featuring monumental architectural stipple artwork of the iconic Lekki–Ikoyi cable bridge with right-sleeve UNDERATED signature hit. Forged in Mainland Lagos.
+          </p>
+
+          <div class="highway-preview-box">
+            <img src="assets/underated/highway-piece.png" alt="UNDERATED Highway Piece Tee" />
+          </div>
+
+          <div class="highway-actions">
+            <div class="highway-sizes" id="highwaySizes">
+              <button type="button" class="size-btn" data-hw-size="XS">XS</button>
+              <button type="button" class="size-btn" data-hw-size="S">S</button>
+              <button type="button" class="size-btn" data-hw-size="M">M</button>
+              <button type="button" class="size-btn active" data-hw-size="L">L</button>
+              <button type="button" class="size-btn" data-hw-size="XL">XL</button>
+            </div>
+            <button type="button" class="highway-add-btn" id="highwayAddBtn">Add Highway Piece — ₦15,000</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full SS26 Drop Grid -->
+    <section class="featured-section" id="featured">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SPRING / SUMMER 2026</span>
+          <h2 class="section-title">Full Collection</h2>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="Collection Filter">
+          <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All (9)</button>
+          <button class="filter-pill" data-filter="tees" role="tab" aria-selected="false">Tees</button>
+          <button class="filter-pill" data-filter="jerseys" role="tab" aria-selected="false">Jerseys</button>
+          <button class="filter-pill" data-filter="longsleeves" role="tab" aria-selected="false">Longsleeves</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Populated by script.js -->
+      </div>
+    </section>
+
+    <!-- Campaign & Lookbook Section -->
+    <section class="lookbook-section" id="lookbook">
+      <div class="campaign-banner">
+        <div class="campaign-copy">
+          <span class="section-kicker">LAGOS UNDERGROUND CULTURE</span>
+          <h2 class="campaign-title">BUILT IN LAGOS. WORN WORLDWIDE.</h2>
+          <p class="campaign-text">
+            Raw urban aesthetics forged between Mainland concrete and Island steel. Heavyweight 240+ GSM cotton, boxy drop-shoulder silhouettes, and enduring screen prints built for the streets.
+          </p>
+        </div>
+        <a href="#featured" class="campaign-cta">Shop Full Drop</a>
+      </div>
+
+      <div class="lookbook-grid">
+        <figure class="lookbook-card">
+          <img src="assets/underated/slide-7.webp" alt="UNDERATED Armed Camo Black Tee Lookbook" loading="lazy" />
+          <figcaption>Armed Camo Tee</figcaption>
+        </figure>
+        <figure class="lookbook-card">
+          <img src="assets/underated/slide-1.webp" alt="UNDERATED Dangerous Pink Camo Tee Lookbook" loading="lazy" />
+          <figcaption>Dangerous Pink Camo</figcaption>
+        </figure>
+        <figure class="lookbook-card">
+          <img src="assets/underated/slide-3.webp" alt="UNDERATED Dual Camo Campaign" loading="lazy" />
+          <figcaption>SS26 Camo Series</figcaption>
+        </figure>
+        <figure class="lookbook-card">
+          <img src="assets/underated/slide-4.webp" alt="UNDERATED Archive Hoodie Editorial" loading="lazy" />
+          <figcaption>Archive Editorial</figcaption>
+        </figure>
+        <figure class="lookbook-card">
+          <img src="assets/underated/slide-6.webp" alt="UNDERATED Comic Burst Graphic Tee Lookbook" loading="lazy" />
+          <figcaption>Comic Burst Tee</figcaption>
+        </figure>
+        <figure class="lookbook-card">
+          <img src="assets/underated/slide-8.webp" alt="UNDERATED Pink Camo White Tee Lookbook" loading="lazy" />
+          <figcaption>Mainland Lagos Studio</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Brand Info, Shipping & Care Section -->
+    <section class="info-section" id="info">
+      <div class="info-header">
+        <span class="section-kicker">STORE INFORMATION</span>
+        <h2 class="section-title">About &amp; Shipping</h2>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>About UNDERATED</h3>
+          <p>
+            Independent contemporary streetwear label born out of Lagos, Nigeria. We engineer heavy-gauge garments, boxy silhouettes, and raw graphic narratives on heavyweight combed cottons and technical mesh knits.
+          </p>
+        </article>
+        <article class="info-card" id="shipping">
+          <h3>Shipping &amp; Delivery</h3>
+          <p>Orders are packaged within 24 hours of confirmation with SMS &amp; email tracking:</p>
+          <ul>
+            <li><strong>Lagos Express:</strong> 24–48 hours — ₦3,000</li>
+            <li><strong>Nationwide Nigeria:</strong> 3–5 business days — ₦5,000</li>
+          </ul>
+        </article>
+        <article class="info-card" id="returns">
+          <h3>Returns &amp; Exchanges</h3>
+          <p>
+            We offer a <strong>7-day exchange window</strong> from delivery. Items must be unwashed, unworn, and returned in original packaging with tags attached for prompt size swaps.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Garment Care &amp; Support</h3>
+          <ul>
+            <li>Machine wash cold, inside-out with like colors.</li>
+            <li>Do not iron directly over graphic screen prints.</li>
+            <li>Support: <a href="mailto:hello@underated.com">hello@underated.com</a> (Mon–Sat, 9AM–6PM WAT)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official UNDERATED Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>CONTACT</h4>
+          <ul>
+            <li><a href="mailto:hello@underated.com">hello@underated.com</a></li>
+            <li><a href="#shipping">Shipping &amp; Delivery</a></li>
+            <li><a href="#returns">Returns &amp; Exchanges</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>FOLLOW</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/underated.ng" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok ↗</a></li>
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>COLLECTIONS</h4>
+          <ul>
+            <li><a href="#featured" data-filter="tees">Graphic Tees</a></li>
+            <li><a href="#featured" data-filter="jerseys">Jerseys</a></li>
+            <li><a href="#featured" data-filter="longsleeves">Longsleeves</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>LEGAL</h4>
+          <ul>
+            <li><a href="#info">Terms &amp; Conditions</a></li>
+            <li><a href="#info">Privacy Policy</a></li>
+            <li class="footer-copy">© 2026 UNDERATED LAGOS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-giant-wordmark" aria-hidden="true">UNDERATED</p>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <div class="modal-image-box" id="modalImageBox">
+            <img id="modalImg" src="" alt="" />
+          </div>
+          <div class="modal-thumbs" id="modalThumbs" hidden></div>
+        </div>
+        <div class="modal-info">
+          <span class="modal-badge" id="modalBadge">UNDERATED // SS26</span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalPrice" class="modal-price"></p>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <div class="size-selector">
+            <span class="size-label">Select Size</span>
+            <div class="size-options" id="sizeOptions">
+              <button type="button" class="size-btn" data-size="XS">XS</button>
+              <button type="button" class="size-btn" data-size="S">S</button>
+              <button type="button" class="size-btn" data-size="M">M</button>
+              <button type="button" class="size-btn active" data-size="L">L</button>
+              <button type="button" class="size-btn" data-size="XL">XL</button>
+              <button type="button" class="size-btn sold-out" data-size="XXL" disabled title="Sold Out">XXL</button>
+            </div>
+          </div>
+
+          <button type="button" class="add-to-bag-btn" id="modalAddToBag">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="bagDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <h3>Your Cart</h3>
+        <button class="modal-close" id="bagClose" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="drawer-items" id="bagItems"></div>
+      <div class="drawer-footer">
+        <div class="shipping-selector">
+          <label for="shippingRegion">Delivery Region</label>
+          <select id="shippingRegion">
+            <option value="lagos">Lagos Express (24–48h) — ₦3,000</option>
+            <option value="other">Nationwide Nigeria (3–5 days) — ₦5,000</option>
+          </select>
+        </div>
+        <div class="drawer-row">
+          <span>Subtotal</span>
+          <span id="bagSubtotal">₦0</span>
+        </div>
+        <div class="drawer-row">
+          <span>Shipping</span>
+          <span id="bagShipping">₦0</span>
+        </div>
+        <div class="drawer-subtotal">
+          <span>Total</span>
+          <strong id="bagTotal">₦0</strong>
+        </div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">Checkout</button>
+        <p class="checkout-msg" id="checkoutMsg" hidden>Order received in demo mode. Thank you for shopping UNDERATED Lagos.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

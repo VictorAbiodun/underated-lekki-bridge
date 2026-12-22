@@ -1,0 +1,661 @@
+// UNDERATED Lagos — The Highway Edition (Lekki-Ikoyi Link Bridge Landing Page)
+const PRODUCTS = [
+  {
+    id: 'underated-highway-piece',
+    title: 'Highway Piece Tee',
+    subtitle: '240 GSM • Lekki-Ikoyi Drop',
+    price_ngn: 15000,
+    collection: 'tees',
+    image: 'assets/underated/highway-piece.png',
+    gallery: ['assets/underated/highway-piece.png', 'assets/bridge-aerial.jpg'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Heavyweight boxy cotton tee featuring monumental architectural stipple artwork of the iconic Lekki-Ikoyi cable bridge with right sleeve UNDERATED signature hit.'
+  },
+  {
+    id: 'underated-timeless-blue',
+    title: 'Timeless Tee (Blue)',
+    subtitle: '240 GSM • Mineral Indigo',
+    price_ngn: 15000,
+    collection: 'tees',
+    image: 'assets/underated/timeless-blue.png',
+    gallery: ['assets/underated/timeless-blue.png'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Mineral wash indigo blue heavyweight 240 GSM cotton tee featuring signature airbrushed woman profile stipple graphic on chest and lower UNDERATED branding. Boxy streetwear drape.'
+  },
+  {
+    id: 'underated-armed',
+    title: 'Armed Camo Tee',
+    subtitle: '240 GSM • Jet Black',
+    price_ngn: 15000,
+    collection: 'tees',
+    image: 'assets/underated/armed-camo.png',
+    gallery: ['assets/underated/armed-camo.png', 'assets/underated/slide-7.webp'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Heavyweight 240 GSM combed cotton tee in jet black featuring military woodland camouflage UNDERATED lettering across chest. Relaxed boxy streetwear fit as seen in the lookbook.'
+  },
+  {
+    id: 'underated-dangerous',
+    title: 'Dangerous Pink Camo Tee',
+    subtitle: '240 GSM • Optic White',
+    price_ngn: 15000,
+    collection: 'tees',
+    image: 'assets/underated/dangerous-pink-camo.png',
+    gallery: ['assets/underated/dangerous-pink-camo.png', 'assets/underated/slide-8.webp'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Optic white heavyweight combed cotton tee with razor-sharp pink camo UNDERATED chest insignia. Signature boxy silhouette with reinforced ribbed collar as seen in the lookbook.'
+  },
+  {
+    id: 'underated-state',
+    title: 'Underated State Tee',
+    subtitle: '240 GSM • Essential Black',
+    price_ngn: 10000,
+    collection: 'tees',
+    image: 'assets/underated/state-logo.png',
+    gallery: ['assets/underated/state-logo.png'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Jet black heavyweight 240 GSM cotton tee featuring distressed industrial block stencil UNDERATED lettering across chest. Clean essential streetwear staple.'
+  },
+  {
+    id: 'underated-street-swag',
+    title: 'Street Swag Jersey',
+    subtitle: 'Technical Mesh • Lagos NG',
+    price_ngn: 25000,
+    collection: 'jerseys',
+    image: 'assets/underated/street-swag.png',
+    gallery: ['assets/underated/street-swag.png'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Sublimated technical mesh football jersey with knit polo collar, V-neck insert, URD badge, Lagos NG insignia, and FLY ASF / SWAG sleeve graphics.'
+  },
+  {
+    id: 'underated-cuffs',
+    title: 'Underated Cuffs Longsleeve',
+    subtitle: 'Double-Sleeve • Chrome Tribal',
+    price_ngn: 20000,
+    collection: 'longsleeves',
+    image: 'assets/underated/cuffs-longsleeve.png',
+    gallery: ['assets/underated/cuffs-longsleeve.png'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Layered double-sleeve tee featuring heavy black tee body with gothic tribal UNDERATED chrome chest logo and contrast white long sleeves with full sleeve tribal graphics.'
+  },
+  {
+    id: 'underated-timeless-black',
+    title: 'Timeless Tee (Black)',
+    subtitle: '240 GSM • Acid Charcoal',
+    price_ngn: 15000,
+    collection: 'tees',
+    image: 'assets/underated/timeless-black.png',
+    gallery: ['assets/underated/timeless-black.png'],
+    isEditorial: false,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Vintage washed charcoal black 240 GSM heavy combed cotton tee. Subtle acid wash patina with iconic airbrushed profile stipple graphics.'
+  },
+  {
+    id: 'comic-burst-tee',
+    title: 'Comic Burst Graphic Tee',
+    subtitle: '250 GSM • Heavyweight Drop',
+    price_ngn: 12000,
+    collection: 'tees',
+    image: 'assets/underated/slide-6.webp',
+    gallery: ['assets/underated/slide-6.webp'],
+    isEditorial: true,
+    sizes: { XS: 5, S: 5, M: 5, L: 5, XL: 5, XXL: 0 },
+    description:
+      'Heavyweight 250 GSM premium cotton tee featuring high-density explosive comic UNDERATED graphics on chest. Drop shoulder oversized streetwear fit with reinforced ribbed collar.'
+  }
+];
+
+const HERO_GARMENTS = PRODUCTS.filter((p) => !p.isEditorial);
+
+const SHIPPING_RATES = {
+  lagos: 3000,
+  other: 5000
+};
+
+const state = {
+  filter: 'all',
+  selectedSize: 'L',
+  highwaySize: 'L',
+  activeProduct: null,
+  shippingRegion: 'lagos',
+  bag: []
+};
+
+const siteHeader = document.getElementById('siteHeader');
+const productGrid = document.getElementById('productGrid');
+const bagCount = document.getElementById('bagCount');
+const bagDrawer = document.getElementById('bagDrawer');
+const bagItems = document.getElementById('bagItems');
+const bagSubtotal = document.getElementById('bagSubtotal');
+const bagShipping = document.getElementById('bagShipping');
+const bagTotal = document.getElementById('bagTotal');
+const shippingRegionSelect = document.getElementById('shippingRegion');
+const checkoutMsg = document.getElementById('checkoutMsg');
+
+const productModal = document.getElementById('productModal');
+const modalImageBox = document.getElementById('modalImageBox');
+const modalImg = document.getElementById('modalImg');
+const modalThumbs = document.getElementById('modalThumbs');
+const modalBadge = document.getElementById('modalBadge');
+const modalTitle = document.getElementById('modalTitle');
+const modalPrice = document.getElementById('modalPrice');
+const modalDesc = document.getElementById('modalDesc');
+
+const nairaFormatter = new Intl.NumberFormat('en-NG', {
+  style: 'currency',
+  currency: 'NGN',
+  maximumFractionDigits: 0
+});
+
+function formatNaira(amount) {
+  return nairaFormatter.format(amount);
+}
+
+function renderProducts() {
+  const filtered =
+    state.filter === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.collection === state.filter);
+
+  productGrid.innerHTML = filtered
+    .map(
+      (product, idx) => `
+      <article class="product-card reveal-on-scroll" style="transition-delay: ${Math.min(idx * 55, 300)}ms;" data-product-id="${product.id}">
+        <div class="product-thumb ${product.isEditorial ? 'is-editorial' : ''}" role="button" tabindex="0" aria-label="Inspect ${product.title}">
+          <img src="${product.image}" alt="${product.title}" loading="lazy" />
+          <button type="button" class="quick-add-badge" data-quick-add="${product.id}">+ Quick Add</button>
+        </div>
+        <div class="product-meta">
+          <h3 class="product-title">${product.title}</h3>
+          <p class="product-subtitle">${product.subtitle}</p>
+          <p class="product-price">${formatNaira(product.price_ngn)}</p>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  observeRevealElements();
+}
+
+function setFilter(filter) {
+  state.filter = filter;
+  document.querySelectorAll('.filter-pill').forEach((btn) => {
+    const isActive = btn.dataset.filter === filter;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+  });
+  document.querySelectorAll('.nav-link[data-filter]').forEach((link) => {
+    link.classList.toggle('active', link.dataset.filter === filter);
+  });
+  renderProducts();
+}
+
+function setModalImage(src, isEditorial) {
+  modalImg.src = src;
+  modalImageBox.classList.toggle('is-editorial', isEditorial);
+}
+
+function openProductModal(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+  state.activeProduct = product;
+  modalBadge.textContent = `UNDERATED // ${product.collection.toUpperCase()}`;
+  modalTitle.textContent = product.title;
+  modalPrice.textContent = formatNaira(product.price_ngn);
+  modalDesc.textContent = product.description;
+  modalImg.alt = product.title;
+  setModalImage(product.gallery[0], product.isEditorial);
+
+  if (product.gallery.length > 1) {
+    modalThumbs.hidden = false;
+    modalThumbs.innerHTML = product.gallery
+      .map(
+        (src, idx) => `
+        <button type="button" class="modal-thumb-btn ${idx === 0 ? 'active' : ''}" data-thumb-idx="${idx}" aria-label="View angle ${idx + 1}">
+          <img src="${src}" alt="${product.title} view ${idx + 1}" />
+        </button>
+      `
+      )
+      .join('');
+  } else {
+    modalThumbs.hidden = true;
+    modalThumbs.innerHTML = '';
+  }
+
+  document.querySelectorAll('.size-btn[data-size]').forEach((btn) => {
+    const sz = btn.dataset.size;
+    const inStock = (product.sizes[sz] ?? 0) > 0;
+    btn.disabled = !inStock;
+    btn.classList.toggle('sold-out', !inStock);
+    if (!inStock && state.selectedSize === sz) {
+      state.selectedSize = 'L';
+    }
+    btn.classList.toggle('active', btn.dataset.size === state.selectedSize && inStock);
+  });
+
+  productModal.hidden = false;
+}
+
+function closeProductModal() {
+  productModal.hidden = true;
+}
+
+function addToBag(productId, size = 'L') {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+  const existing = state.bag.find((item) => item.id === productId && item.size === size);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.bag.push({ ...product, size, qty: 1 });
+  }
+  checkoutMsg.hidden = true;
+  renderBag();
+}
+
+function updateQty(index, delta) {
+  const item = state.bag[index];
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    state.bag.splice(index, 1);
+  }
+  renderBag();
+}
+
+function renderBag() {
+  const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = state.bag.reduce((sum, item) => sum + item.price_ngn * item.qty, 0);
+  const shipping = totalCount > 0 ? SHIPPING_RATES[state.shippingRegion] : 0;
+  const grandTotal = subtotal + shipping;
+
+  bagCount.textContent = String(totalCount);
+  bagSubtotal.textContent = formatNaira(subtotal);
+  bagShipping.textContent = formatNaira(shipping);
+  bagTotal.textContent = formatNaira(grandTotal);
+
+  if (state.bag.length === 0) {
+    bagItems.innerHTML = '<p class="bag-empty">Your cart is empty.</p>';
+    return;
+  }
+
+  bagItems.innerHTML = state.bag
+    .map(
+      (item, idx) => `
+      <div class="bag-item">
+        <img src="${item.image}" alt="${item.title}" />
+        <div>
+          <div class="bag-item-title">${item.title}</div>
+          <div class="bag-item-meta">Size ${item.size} • ${formatNaira(item.price_ngn)}</div>
+        </div>
+        <div class="bag-item-controls">
+          <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1" aria-label="Decrease quantity">-</button>
+          <span>${item.qty}</span>
+          <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+// Exact TravelGo 3D Cylinder (perspective(500px), 6 arms @ 30deg, R = 570px, 12 inward-facing cards)
+const travelgoWrapper = document.getElementById('travelgoWrapper');
+const travelgoArms = document.getElementById('travelgoArms');
+
+const ARM_ANGLES = [0, 30, 60, 90, 120, 150];
+const AUTO_ROTATE_DEG_PER_SEC = 10;
+const DRAG_SENSITIVITY = 0.19;
+
+let currentAngle = 0;
+let targetAngle = 0;
+let autoSpinActive = true;
+let isDragging = false;
+let dragStartX = 0;
+let dragMoved = false;
+let lastFrameTime = performance.now();
+
+function initTravelGo3DCarousel() {
+  if (!travelgoArms || !travelgoWrapper) return;
+
+  const RIGHT_SLOTS = [0, 1, 2, 3, 4, 5];
+  const LEFT_SLOTS = [6, 7, 0, 2, 4, 5];
+
+  travelgoArms.innerHTML = ARM_ANGLES.map((armDeg, armIdx) => {
+    const rightProduct = HERO_GARMENTS[RIGHT_SLOTS[armIdx] % HERO_GARMENTS.length];
+    const leftProduct = HERO_GARMENTS[LEFT_SLOTS[armIdx] % HERO_GARMENTS.length];
+    return `
+      <div class="travelgo-arm" style="transform: rotateY(${armDeg}deg);">
+        <button type="button" class="travelgo-card card-left" data-product-id="${leftProduct.id}" aria-label="View ${leftProduct.title}">
+          <img src="${leftProduct.image}" alt="${leftProduct.title}" draggable="false" />
+        </button>
+        <button type="button" class="travelgo-card card-right" data-product-id="${rightProduct.id}" aria-label="View ${rightProduct.title}">
+          <img src="${rightProduct.image}" alt="${rightProduct.title}" draggable="false" />
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  travelgoArms.querySelectorAll('.travelgo-card').forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      autoSpinActive = false;
+    });
+    card.addEventListener('mouseleave', () => {
+      if (!isDragging) autoSpinActive = true;
+    });
+  });
+
+  travelgoWrapper.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    dragMoved = false;
+    autoSpinActive = false;
+    dragStartX = e.clientX;
+    travelgoWrapper.classList.add('dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 5) dragMoved = true;
+    dragStartX = e.clientX;
+    targetAngle -= dx * DRAG_SENSITIVITY;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    autoSpinActive = true;
+    travelgoWrapper.classList.remove('dragging');
+    setTimeout(() => {
+      dragMoved = false;
+    }, 60);
+  });
+}
+
+// Smooth 3-Plane Independent Scroll-Focus Choreography (Clean Twilight Sky + WELCOME TO LAGOS + Isolated Pylon)
+const heroScrollTrack = document.getElementById('heroScrollTrack');
+const heroBgLayer = document.getElementById('heroBgLayer');
+const pylonLayer = document.getElementById('pylonLayer');
+const heroTop = document.getElementById('heroTop');
+const heroTeesStage = document.getElementById('heroTeesStage');
+const originalsWordmark = document.getElementById('originalsWordmark');
+const bridgeCoords = document.getElementById('bridgeCoords');
+const scrollCue = document.getElementById('scrollCue');
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let targetScrollProgress = 0;
+let smoothScrollProgress = 0;
+let lastRawScrollY = window.scrollY;
+const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
+
+function computeTargetScrollProgress() {
+  const y = window.scrollY;
+  siteHeader.classList.toggle('scrolled', y > 32);
+
+  if (!heroScrollTrack) return;
+  const maxTrackScroll = Math.max(1, heroScrollTrack.offsetHeight - window.innerHeight);
+  targetScrollProgress = Math.max(0, Math.min(1, y / maxTrackScroll));
+
+  const deltaY = y - lastRawScrollY;
+  lastRawScrollY = y;
+  if (!isDragging && Math.abs(deltaY) < 260 && y < heroScrollTrack.offsetHeight) {
+    targetAngle += deltaY * 0.045;
+  }
+}
+
+window.addEventListener('scroll', computeTargetScrollProgress, { passive: true });
+window.addEventListener('resize', computeTargetScrollProgress, { passive: true });
+
+if (heroScrollTrack) {
+  heroScrollTrack.addEventListener('pointermove', (e) => {
+    if (isDragging) return;
+    pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+  heroScrollTrack.addEventListener('pointerleave', () => {
+    pointer.tx = 0;
+    pointer.ty = 0;
+  });
+}
+
+function clamp01(v) {
+  return Math.max(0, Math.min(1, v));
+}
+
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function animateLoop(now) {
+  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+  lastFrameTime = now;
+
+  if (autoSpinActive && !isDragging) {
+    targetAngle += dt * AUTO_ROTATE_DEG_PER_SEC;
+  }
+
+  currentAngle += (targetAngle - currentAngle) * Math.min(1, dt * 8.5);
+  if (travelgoWrapper) {
+    travelgoWrapper.style.transform = `perspective(500px) rotateY(${currentAngle.toFixed(3)}deg)`;
+  }
+
+  const lerpK = Math.min(1, dt * 9);
+  smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * lerpK;
+  pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5);
+  pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5);
+
+  if (!prefersReducedMotion) {
+    const p = smoothScrollProgress;
+    const topExit = easeOutCubic(clamp01(p / 0.48));
+    const teesExit = easeOutCubic(clamp01(p / 0.6));
+    const focusIn = easeOutCubic(clamp01(p / 0.68));
+    const settleOut = clamp01((p - 0.74) / 0.26);
+
+    // 1. Plane 1: Clean Twilight Sky, Clouds & Soaring Birds (subtle cinema dolly + gentle mouse shift)
+    if (heroBgLayer) {
+      const bgScale = 1 + focusIn * 0.10;
+      const bgY = -focusIn * 18 + pointer.y * -6;
+      const bgX = pointer.x * -8;
+      heroBgLayer.style.transform = `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`;
+    }
+
+    // 2. Plane 2: WELCOME TO LAGOS sandwiched cleanly BETWEEN sky & foreground pylon
+    if (originalsWordmark) {
+      const origY = 28 - focusIn * 84 + pointer.y * 8;
+      const origX = pointer.x * 14;
+      const origScale = 0.84 + focusIn * 0.30;
+      const origOpacity = (0.58 + focusIn * 0.42) * (1 - settleOut * 0.32);
+      originalsWordmark.style.transform = `translate3d(calc(-50% + ${origX.toFixed(1)}px), ${origY.toFixed(1)}px, 0) scale(${origScale.toFixed(3)})`;
+      originalsWordmark.style.opacity = origOpacity.toFixed(3);
+    }
+
+    // 3. Plane 3: Independent Foreground Lekki-Ikoyi Twin Pylon (rises, scales up & rack-focuses sharp!)
+    if (pylonLayer) {
+      const pyY = 52 - focusIn * 78 + pointer.y * 10;
+      const pyX = pointer.x * 20;
+      const pyScale = 0.86 + focusIn * 0.30;
+      const blurPx = (1 - focusIn) * 2.4;
+      const bright = (0.94 + focusIn * 0.28) * (1 - settleOut * 0.22);
+      const contrast = 1.02 + focusIn * 0.08;
+      pylonLayer.style.transform = `translate3d(${pyX.toFixed(1)}px, ${pyY.toFixed(1)}px, 0) scale(${pyScale.toFixed(3)})`;
+      pylonLayer.style.filter = `blur(${blurPx.toFixed(2)}px) brightness(${bright.toFixed(3)}) contrast(${contrast.toFixed(3)})`;
+    }
+
+    // 3. Headline + CTA glide upward and clear
+    if (heroTop) {
+      const topY = -topExit * 115;
+      const topScale = 1 - topExit * 0.08;
+      const topOpacity = 1 - topExit * 0.96;
+      heroTop.style.transform = `translate3d(0, ${topY.toFixed(1)}px, 0) scale(${topScale.toFixed(3)})`;
+      heroTop.style.opacity = topOpacity.toFixed(3);
+      heroTop.style.pointerEvents = topOpacity < 0.25 ? 'none' : 'auto';
+    }
+
+    // 4. TravelGo 3D Cylinder lifts gracefully away with scroll momentum
+    if (heroTeesStage) {
+      const teesY = -teesExit * 145;
+      const teesScale = 1 - teesExit * 0.14;
+      const teesOpacity = 1 - teesExit * 0.86;
+      heroTeesStage.style.transform = `translate3d(0, ${teesY.toFixed(1)}px, 0) scale(${teesScale.toFixed(3)})`;
+      heroTeesStage.style.opacity = teesOpacity.toFixed(3);
+      heroTeesStage.style.pointerEvents = teesOpacity < 0.25 ? 'none' : 'auto';
+    }
+
+    // 5. Coordinate Stamp reveals cleanly during bridge focus
+    if (bridgeCoords) {
+      const coordOpacity = (0.35 + focusIn * 0.65) * (1 - settleOut);
+      bridgeCoords.style.opacity = coordOpacity.toFixed(3);
+    }
+
+    // 6. Scroll Cue fades away on scroll
+    if (scrollCue) {
+      const cueOpacity = 1 - clamp01(p / 0.12);
+      scrollCue.style.opacity = cueOpacity.toFixed(3);
+      scrollCue.style.transform = `translate3d(0, ${(p * 40).toFixed(1)}px, 0)`;
+    }
+  }
+
+  requestAnimationFrame(animateLoop);
+}
+
+// Smooth IntersectionObserver reveals
+let revealObserver = null;
+function observeRevealElements() {
+  const nodes = document.querySelectorAll('.reveal-on-scroll, .lookbook-card, .info-card');
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    nodes.forEach((n) => n.classList.add('in-view'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+  }
+  nodes.forEach((n) => {
+    n.classList.add('reveal-on-scroll');
+    revealObserver.observe(n);
+  });
+}
+
+// Event Delegation
+document.addEventListener('click', (e) => {
+  const filterTarget = e.target.closest('[data-filter]');
+  if (filterTarget && filterTarget.dataset.filter) {
+    setFilter(filterTarget.dataset.filter);
+  }
+
+  const quickAdd = e.target.closest('[data-quick-add]');
+  if (quickAdd) {
+    e.stopPropagation();
+    addToBag(quickAdd.dataset.quickAdd, 'L');
+    bagDrawer.hidden = false;
+    return;
+  }
+
+  const hwSizeBtn = e.target.closest('[data-hw-size]');
+  if (hwSizeBtn) {
+    state.highwaySize = hwSizeBtn.dataset.hwSize;
+    document.querySelectorAll('[data-hw-size]').forEach((b) => b.classList.toggle('active', b === hwSizeBtn));
+    return;
+  }
+
+  const thumbBtn = e.target.closest('[data-thumb-idx]');
+  if (thumbBtn && state.activeProduct) {
+    const idx = Number(thumbBtn.dataset.thumbIdx);
+    const src = state.activeProduct.gallery[idx];
+    const isEditorial = idx > 0 || state.activeProduct.isEditorial;
+    setModalImage(src, isEditorial);
+    document.querySelectorAll('.modal-thumb-btn').forEach((b) => b.classList.toggle('active', b === thumbBtn));
+    return;
+  }
+
+  const card = e.target.closest('[data-product-id]');
+  if (card) {
+    if (card.classList.contains('travelgo-card') && dragMoved) return;
+    openProductModal(card.dataset.productId);
+    return;
+  }
+
+  const sizeBtn = e.target.closest('.size-btn[data-size]');
+  if (sizeBtn && !sizeBtn.disabled) {
+    state.selectedSize = sizeBtn.dataset.size;
+    document.querySelectorAll('.size-btn[data-size]').forEach((b) => b.classList.toggle('active', b === sizeBtn));
+  }
+
+  const qtyBtn = e.target.closest('[data-qty-idx]');
+  if (qtyBtn) {
+    updateQty(Number(qtyBtn.dataset.qtyIdx), Number(qtyBtn.dataset.delta));
+  }
+});
+
+document.getElementById('highwayAddBtn').addEventListener('click', () => {
+  addToBag('underated-highway-piece', state.highwaySize);
+  bagDrawer.hidden = false;
+});
+
+if (shippingRegionSelect) {
+  shippingRegionSelect.addEventListener('change', (e) => {
+    state.shippingRegion = e.target.value;
+    renderBag();
+  });
+}
+
+document.getElementById('modalClose').addEventListener('click', closeProductModal);
+productModal.addEventListener('click', (e) => {
+  if (e.target === productModal) closeProductModal();
+});
+
+document.getElementById('modalAddToBag').addEventListener('click', () => {
+  if (!state.activeProduct) return;
+  addToBag(state.activeProduct.id, state.selectedSize);
+  closeProductModal();
+  bagDrawer.hidden = false;
+});
+
+document.getElementById('bagTrigger').addEventListener('click', () => {
+  bagDrawer.hidden = false;
+});
+document.getElementById('bagClose').addEventListener('click', () => {
+  bagDrawer.hidden = true;
+});
+bagDrawer.addEventListener('click', (e) => {
+  if (e.target === bagDrawer) bagDrawer.hidden = true;
+});
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (state.bag.length === 0) return;
+  state.bag = [];
+  renderBag();
+  checkoutMsg.hidden = false;
+});
+
+renderProducts();
+renderBag();
+initTravelGo3DCarousel();
+computeTargetScrollProgress();
+observeRevealElements();
+requestAnimationFrame(animateLoop);
