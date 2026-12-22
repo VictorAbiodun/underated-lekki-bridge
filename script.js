@@ -393,6 +393,7 @@ function initTravelGo3DCarousel() {
 // Left & Right Cloud Banks glide in from the sides, and Soaring Birds sweep in from both flanks!
 const heroScrollTrack = document.getElementById('heroScrollTrack');
 const heroBgLayer = document.getElementById('heroBgLayer');
+const cloudsAmbientLayer = document.getElementById('cloudsAmbientLayer');
 const cloudsLeftLayer = document.getElementById('cloudsLeftLayer');
 const cloudsRightLayer = document.getElementById('cloudsRightLayer');
 const birdsLeftLayer = document.getElementById('birdsLeftLayer');
@@ -509,6 +510,19 @@ function animateLoop(now) {
       const bgY = -bridgeIn * 14 + pointer.y * -5;
       const bgX = pointer.x * -6;
       heroBgLayer.style.transform = `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`;
+    }
+
+    // 1b. Airy Ambient Starter Clouds on the opening sky (gentle calm breeze; fades out smoothly as big clouds enter)
+    if (cloudsAmbientLayer) {
+      const breezeX = Math.sin(tSec * 0.36) * 14;
+      const breezeY = Math.cos(tSec * 0.28) * 4;
+      const ambFade = easeOutCubic(clamp01((p - 0.08) / 0.44));
+      const ambOpacity = 0.88 * (1 - ambFade);
+      const ambScale = 1 + ambFade * 0.07;
+      const ambY = -ambFade * 28 + breezeY + pointer.y * 3;
+      const ambX = breezeX + pointer.x * 6;
+      cloudsAmbientLayer.style.transform = `translate3d(${ambX.toFixed(1)}px, ${ambY.toFixed(1)}px, 0) scale(${ambScale.toFixed(3)})`;
+      cloudsAmbientLayer.style.opacity = ambOpacity.toFixed(3);
     }
 
     // 2. Left Cloud Bank: glides smoothly IN from the LEFT side

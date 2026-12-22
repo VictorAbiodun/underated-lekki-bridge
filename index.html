@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Top Navigation -->
@@ -60,6 +60,11 @@
 
         <!-- Full-Viewport Multi-Plane Sky, Clouds, Pylon & Birds Stage -->
         <div class="hero-sky-stage" id="heroSkyStage" aria-hidden="true">
+          <!-- Airy Ambient Starter Clouds visible immediately on the opening hero sky -->
+          <div class="sky-sprite-layer clouds-ambient-layer" id="cloudsAmbientLayer">
+            <img src="assets/clouds-ambient.png?v=1" alt="" class="sky-sprite-img" />
+          </div>
+
           <!-- Incoming Left & Right Cloud Banks (slide in from left/right sides on scroll) -->
           <div class="sky-sprite-layer clouds-left-layer" id="cloudsLeftLayer">
             <img src="assets/clouds-left.png?v=1" alt="" class="sky-sprite-img" />
@@ -379,6 +384,6 @@
     </aside>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
