@@ -480,9 +480,10 @@ function animateLoop(now) {
   if (!prefersReducedMotion) {
     const p = smoothScrollProgress;
     const tSec = now * 0.001;
+    const isMobile = window.innerWidth <= 768;
 
     // Smooth, proportional scroll choreography:
-    // p = 0.00: Clear blue sky + 3D spinning clothes + softly blurred bridge tips peeking at bottom
+    // p = 0.00: Clear blue sky + airy ambient clouds + 3D spinning clothes + softly blurred bridge tips peeking at bottom
     // p = 0.05..0.36: Clouds glide in from sides & bridge rises halfway up while shirts STAY crisp & visible!
     // p = 0.36..0.66: Once bridge is halfway up & clouds are up, shirts smoothly drift upward and fade out to 0
     // p = 0.68..0.92: Full monumental lock-in (sharp bridge in blurry base mist, clouds, 3 birds, WELCOME TO LAGOS, coords)
@@ -514,7 +515,7 @@ function animateLoop(now) {
 
     // 1b. Airy Ambient Starter Clouds on the opening sky (gentle calm breeze; fades out smoothly as big clouds enter)
     if (cloudsAmbientLayer) {
-      const breezeX = Math.sin(tSec * 0.36) * 14;
+      const breezeX = Math.sin(tSec * 0.36) * (isMobile ? 9 : 14);
       const breezeY = Math.cos(tSec * 0.28) * 4;
       const ambFade = easeOutCubic(clamp01((p - 0.08) / 0.44));
       const ambOpacity = 0.88 * (1 - ambFade);
@@ -527,7 +528,8 @@ function animateLoop(now) {
 
     // 2. Left Cloud Bank: glides smoothly IN from the LEFT side
     if (cloudsLeftLayer) {
-      const xVw = -58 * (1 - cloudsIn);
+      const startX = isMobile ? -72 : -58;
+      const xVw = startX * (1 - cloudsIn);
       const yPx = 28 * (1 - cloudsIn) + cloudDriftL + pointer.y * 4;
       const pxShift = pointer.x * 10;
       const scale = 1.04 - 0.04 * cloudsIn;
@@ -538,7 +540,8 @@ function animateLoop(now) {
 
     // 3. Right Cloud Bank: glides smoothly IN from the RIGHT side
     if (cloudsRightLayer) {
-      const xVw = 58 * (1 - cloudsIn);
+      const startX = isMobile ? 72 : 58;
+      const xVw = startX * (1 - cloudsIn);
       const yPx = 32 * (1 - cloudsIn) + cloudDriftR + pointer.y * 5;
       const pxShift = pointer.x * 12;
       const scale = 1.04 - 0.04 * cloudsIn;
@@ -549,24 +552,25 @@ function animateLoop(now) {
 
     // 4. WELCOME TO LAGOS: rises cleanly behind the bridge top & between the clouds (full vibrant red!)
     if (originalsWordmark) {
-      const origY = 74 * (1 - wordmarkIn) - wordmarkIn * 14 + pointer.y * 7;
-      const origX = pointer.x * 14;
-      const origScale = 0.86 + wordmarkIn * 0.18;
+      const origY = 74 * (1 - wordmarkIn) - wordmarkIn * (isMobile ? 8 : 14) + pointer.y * 7;
+      const origX = pointer.x * (isMobile ? 4 : 14);
+      const origScale = isMobile ? (0.90 + wordmarkIn * 0.10) : (0.86 + wordmarkIn * 0.18);
       const origOpacity = wordmarkIn * (1 - horizonFade * 0.25);
       originalsWordmark.style.transform = `translate3d(calc(-50% + ${origX.toFixed(1)}px), ${origY.toFixed(1)}px, 0) scale(${origScale.toFixed(3)})`;
       originalsWordmark.style.opacity = origOpacity.toFixed(3);
     }
 
     // 5. Bridge Top / Lekki-Ikoyi Twin Pylon:
-    // At p=0: tip peeks up at bottom center (64% down) softly out-of-focus (blur 7px).
+    // At p=0: tip peeks clearly up at bottom center softly out-of-focus (blur 7px).
     // On scroll: rises smoothly into full height (0%) while clearing razor-sharp (blur 0px)!
     if (pylonLayer) {
-      const pyYPct = 64 * (1 - bridgeIn);
-      const pyX = pointer.x * 16;
+      const pyStartPct = isMobile ? 38 : 64;
+      const pyYPct = pyStartPct * (1 - bridgeIn);
+      const pyX = pointer.x * (isMobile ? 6 : 16);
       const pyYMouse = Math.max(0, pointer.y * 6); // never lifts bottom edge upward into view
-      const pyScale = 0.90 + bridgeIn * 0.14;
-      const blurPx = Math.pow(1 - bridgeIn, 1.35) * 7.2;
-      const pyOpacity = 0.90 + bridgeIn * 0.10;
+      const pyScale = (isMobile ? 0.92 : 0.90) + bridgeIn * (isMobile ? 0.10 : 0.14);
+      const blurPx = Math.pow(1 - bridgeIn, 1.35) * (isMobile ? 6.2 : 7.2);
+      const pyOpacity = 0.92 + bridgeIn * 0.08;
       pylonLayer.style.transform = `translate3d(${pyX.toFixed(1)}px, calc(${pyYPct.toFixed(2)}% + ${pyYMouse.toFixed(1)}px), 0) scale(${pyScale.toFixed(3)})`;
       pylonLayer.style.opacity = pyOpacity.toFixed(3);
       pylonLayer.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
@@ -574,33 +578,38 @@ function animateLoop(now) {
 
     // 6. Left Soaring Birds: swoop IN from LEFT, positioned cleanly below the fixed header bar
     if (birdsLeftLayer) {
-      const xVw = -66 * (1 - birdsLeftIn);
-      const yPx = 38 - 32 * (1 - birdsLeftIn) + birdBobL + pointer.y * 12;
+      const startX = isMobile ? -80 : -66;
+      const restY = isMobile ? 0 : 38;
+      const xVw = startX * (1 - birdsLeftIn);
+      const yPx = restY - 28 * (1 - birdsLeftIn) + birdBobL + pointer.y * 12;
       const rot = -7 * (1 - birdsLeftIn);
-      const pxShift = pointer.x * 24;
+      const pxShift = pointer.x * (isMobile ? 10 : 24);
       const opacity = clamp01(birdsLeftIn * 1.7);
       birdsLeftLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
       birdsLeftLayer.style.opacity = opacity.toFixed(3);
     }
 
-    // 7. Right Soaring Bird: swoops IN from RIGHT, resting +76px down so wings stay 100% clear of navbar!
+    // 7. Right Soaring Bird: swoops IN from RIGHT, resting cleanly below the navbar!
     if (birdsRightLayer) {
-      const xVw = 62 * (1 - birdsRightIn);
-      const yPx = 76 - 36 * (1 - birdsRightIn) + birdBobR + pointer.y * 14;
+      const startX = isMobile ? 80 : 62;
+      const restY = isMobile ? 0 : 76;
+      const xVw = startX * (1 - birdsRightIn);
+      const yPx = restY - 32 * (1 - birdsRightIn) + birdBobR + pointer.y * 14;
       const rot = 7 * (1 - birdsRightIn);
-      const pxShift = pointer.x * 26;
+      const pxShift = pointer.x * (isMobile ? 10 : 26);
       const opacity = clamp01(birdsRightIn * 1.7);
       birdsRightLayer.style.transform = `translate3d(calc(${xVw.toFixed(2)}vw + ${pxShift.toFixed(1)}px), ${yPx.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
       birdsRightLayer.style.opacity = opacity.toFixed(3);
     }
 
     // 8. Persistent Blurry Dark Atmospheric Mist underneath the bridge base:
-    // Softly grounds the peeking tip at p=0 (0.56), ramps rapidly to full 1.0 as soon as the
+    // Softly grounds the peeking tip at p=0, ramps rapidly to full 1.0 as soon as the
     // bridge rises so the lower legs NEVER look floating or disconnected at any scroll position!
     if (heroBottomMist) {
+      const mistBase = isMobile ? 0.42 : 0.56;
       const mistGrow = easeOutCubic(clamp01(p / 0.36));
-      const mistOpacity = 0.56 + mistGrow * 0.44;
-      const mistScaleY = 0.78 + mistGrow * 0.30 + horizonFade * 0.14;
+      const mistOpacity = mistBase + mistGrow * (1 - mistBase);
+      const mistScaleY = (isMobile ? 0.72 : 0.78) + mistGrow * 0.32 + horizonFade * 0.14;
       heroBottomMist.style.opacity = mistOpacity.toFixed(3);
       heroBottomMist.style.transform = `scaleY(${mistScaleY.toFixed(3)})`;
       heroBottomMist.style.transformOrigin = 'center bottom';

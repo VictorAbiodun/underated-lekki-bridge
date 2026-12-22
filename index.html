@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Top Navigation -->
@@ -18,27 +18,27 @@
     </a>
 
     <nav class="main-nav" aria-label="Primary Navigation">
-      <a href="#highway" class="nav-link">
+      <a href="#highway" class="nav-link nav-mobile-keep">
         <span>Highway Drop</span>
         <span class="nav-glow" aria-hidden="true"></span>
       </a>
-      <a href="#featured" class="nav-link active" data-filter="all">
+      <a href="#featured" class="nav-link nav-mobile-keep active" data-filter="all">
         <span>Shop</span>
         <span class="nav-glow" aria-hidden="true"></span>
       </a>
-      <a href="#featured" class="nav-link" data-filter="tees">
+      <a href="#featured" class="nav-link nav-desktop-only" data-filter="tees">
         <span>Tees</span>
         <span class="nav-glow" aria-hidden="true"></span>
       </a>
-      <a href="#featured" class="nav-link" data-filter="jerseys">
+      <a href="#featured" class="nav-link nav-desktop-only" data-filter="jerseys">
         <span>Jerseys</span>
         <span class="nav-glow" aria-hidden="true"></span>
       </a>
-      <a href="#featured" class="nav-link" data-filter="longsleeves">
+      <a href="#featured" class="nav-link nav-desktop-only" data-filter="longsleeves">
         <span>Longsleeves</span>
         <span class="nav-glow" aria-hidden="true"></span>
       </a>
-      <a href="#lookbook" class="nav-link">
+      <a href="#lookbook" class="nav-link nav-mobile-keep">
         <span>Lookbook</span>
         <span class="nav-glow" aria-hidden="true"></span>
       </a>
@@ -62,15 +62,24 @@
         <div class="hero-sky-stage" id="heroSkyStage" aria-hidden="true">
           <!-- Airy Ambient Starter Clouds visible immediately on the opening hero sky -->
           <div class="sky-sprite-layer clouds-ambient-layer" id="cloudsAmbientLayer">
-            <img src="assets/clouds-ambient.png?v=1" alt="" class="sky-sprite-img" />
+            <picture class="sky-sprite-picture">
+              <source media="(max-width: 768px)" srcset="assets/clouds-ambient-mobile.png?v=1" />
+              <img src="assets/clouds-ambient.png?v=1" alt="" class="sky-sprite-img" />
+            </picture>
           </div>
 
           <!-- Incoming Left & Right Cloud Banks (slide in from left/right sides on scroll) -->
           <div class="sky-sprite-layer clouds-left-layer" id="cloudsLeftLayer">
-            <img src="assets/clouds-left.png?v=1" alt="" class="sky-sprite-img" />
+            <picture class="sky-sprite-picture">
+              <source media="(max-width: 768px)" srcset="assets/clouds-left-mobile.png?v=1" />
+              <img src="assets/clouds-left.png?v=1" alt="" class="sky-sprite-img" />
+            </picture>
           </div>
           <div class="sky-sprite-layer clouds-right-layer" id="cloudsRightLayer">
-            <img src="assets/clouds-right.png?v=1" alt="" class="sky-sprite-img" />
+            <picture class="sky-sprite-picture">
+              <source media="(max-width: 768px)" srcset="assets/clouds-right-mobile.png?v=1" />
+              <img src="assets/clouds-right.png?v=1" alt="" class="sky-sprite-img" />
+            </picture>
           </div>
 
           <!-- Editorial Wordmark sandwiched between clouds and rising bridge pylon -->
@@ -87,10 +96,16 @@
 
           <!-- Incoming Left & Right Soaring Birds (swoop in from sides on scroll) -->
           <div class="sky-sprite-layer birds-left-layer" id="birdsLeftLayer">
-            <img src="assets/birds-left.png?v=1" alt="" class="sky-sprite-img" />
+            <picture class="sky-sprite-picture">
+              <source media="(max-width: 768px)" srcset="assets/birds-left-mobile.png?v=1" />
+              <img src="assets/birds-left.png?v=1" alt="" class="sky-sprite-img" />
+            </picture>
           </div>
           <div class="sky-sprite-layer birds-right-layer" id="birdsRightLayer">
-            <img src="assets/birds-right.png?v=1" alt="" class="sky-sprite-img" />
+            <picture class="sky-sprite-picture">
+              <source media="(max-width: 768px)" srcset="assets/birds-right-mobile.png?v=1" />
+              <img src="assets/birds-right.png?v=1" alt="" class="sky-sprite-img" />
+            </picture>
           </div>
 
           <!-- Persistent Blurry Atmospheric Darkness Veil anchoring the bridge base (prevents floating) -->
@@ -384,6 +399,6 @@
     </aside>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

@@ -251,6 +251,12 @@ a {
   transform: translate3d(62vw, 2vh, 0) rotate(7deg);
 }
 
+.sky-sprite-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .sky-sprite-img {
   width: 100%;
   height: 100%;
@@ -1564,13 +1570,22 @@ a {
     grid-template-columns: 1fr;
   }
   .site-header {
-    padding: 12px 18px;
+    padding: 10px 16px;
+    gap: 10px;
+    max-width: 100vw;
+  }
+  .brand-logo-img {
+    height: 28px;
   }
   .main-nav {
     gap: 14px;
   }
   .nav-link {
     font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .bag-trigger {
+    flex-shrink: 0;
   }
   .highway-feature,
   .featured-section,
@@ -1589,5 +1604,101 @@ a {
   }
   .modal-body {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Portrait Mobile Hero & Navigation Polish (<= 768px) */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .brand-logo-img {
+    height: 23px;
+  }
+  .nav-desktop-only {
+    display: none;
+  }
+  .main-nav {
+    gap: 10px;
+  }
+  .nav-link {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+  .bag-trigger {
+    padding: 4px 9px;
+    gap: 5px;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+  .bag-count {
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.64rem;
+  }
+  .hero-scroll-track {
+    height: 235svh;
+  }
+  .hero {
+    height: 100svh;
+    min-height: 100svh;
+    padding-top: clamp(82px, 12svh, 110px);
+  }
+  .hero-opening-center {
+    gap: 18px;
+  }
+  .hero-title {
+    font-size: clamp(1.9rem, 9.2vw, 2.75rem);
+    letter-spacing: 0.1em;
+  }
+  .pill-cta {
+    margin-top: 12px;
+    padding: 7px 22px;
+    font-size: 0.72rem;
+  }
+  .hero-tees-stage {
+    height: clamp(205px, 28svh, 240px);
+  }
+  .travelgo-card {
+    width: 220px;
+    height: 230px;
+  }
+  .pylon-layer {
+    bottom: -18px;
+    transform: translate3d(0, 38%, 0) scale(0.92);
+  }
+  .pylon-img {
+    height: min(68svh, 575px);
+    max-width: 84vw;
+  }
+  .originals-wordmark {
+    bottom: 39%;
+    font-size: clamp(1.04rem, 4.75vw, 1.75rem);
+    letter-spacing: 0.02em;
+  }
+  .hero-bottom-mist {
+    height: clamp(170px, 24svh, 230px);
+    bottom: -14px;
+    opacity: 0.42;
+  }
+  .bridge-coords {
+    left: 14px;
+    right: 14px;
+    bottom: 18px;
+    margin-inline: auto;
+    width: fit-content;
+    max-width: calc(100vw - 28px);
+    padding: 6px 12px;
+    gap: 8px;
+    font-size: 0.56rem;
+    letter-spacing: 0.11em;
+    justify-content: center;
+    text-align: center;
+  }
+  .scroll-cue {
+    right: 16px;
+    bottom: 18px;
+    font-size: 0.62rem;
   }
 }
