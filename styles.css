@@ -423,12 +423,12 @@ a {
   border-color: var(--text-white);
 }
 
-/* Exact TravelGo 3D Cylinder Carousel (upgraded sizing: ~5 full + 2 edge shirts on laptop, ~3 bold curved shirts on mobile) */
+/* Exact TravelGo 3D Cylinder Carousel (proportionally scaled 1.3x: larger shirts WITH the exact original airy blue-sky spacing!) */
 .hero-tees-stage {
   position: relative;
   z-index: 15;
   width: 100%;
-  height: clamp(275px, 38vh, 345px);
+  height: clamp(265px, 36vh, 330px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -438,7 +438,7 @@ a {
 }
 
 .travelgo-perspective-wrapper {
-  width: 1260px;
+  width: 1400px;
   height: 310px;
   flex: none;
   position: relative;
@@ -446,7 +446,7 @@ a {
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
-  transform: perspective(560px) rotateY(0deg);
+  transform: perspective(650px) rotateY(0deg);
   will-change: transform;
 }
 
@@ -455,7 +455,7 @@ a {
 }
 
 .travelgo-carousel {
-  width: 1260px;
+  width: 1400px;
   height: 310px;
   position: relative;
   display: flex;
@@ -482,8 +482,8 @@ a {
 .travelgo-arm {
   position: absolute;
   top: calc(50% - 155px);
-  left: calc(50% - 740px);
-  width: 1480px;
+  left: calc(50% - 910px);
+  width: 1820px;
   height: 310px;
   display: flex;
   flex-flow: row;
@@ -496,8 +496,8 @@ a {
 }
 
 .travelgo-card {
-  width: 340px;
-  height: 355px;
+  width: 338px;
+  height: 351px;
   flex: none;
   position: relative;
   display: flex;
@@ -1666,25 +1666,29 @@ a {
     font-size: 0.72rem;
   }
   .hero-tees-stage {
-    height: clamp(238px, 31dvh, 285px);
+    height: clamp(232px, 30dvh, 275px);
   }
   .travelgo-perspective-wrapper {
+    width: 1260px;
     height: 270px;
-    transform: perspective(520px) rotateY(0deg);
+    transform: perspective(660px) rotateY(0deg);
   }
-  .travelgo-carousel,
+  .travelgo-carousel {
+    width: 1260px;
+    height: 270px;
+  }
   .travelgo-arms {
     height: 270px;
   }
   .travelgo-arm {
     top: calc(50% - 135px);
-    left: calc(50% - 590px);
-    width: 1180px;
+    left: calc(50% - 830px);
+    width: 1660px;
     height: 270px;
   }
   .travelgo-card {
-    width: 305px;
-    height: 320px;
+    width: 290px;
+    height: 304px;
   }
   .pylon-layer {
     bottom: -24px;
