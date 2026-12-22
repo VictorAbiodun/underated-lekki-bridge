@@ -360,23 +360,32 @@ function initTravelGo3DCarousel() {
     });
   });
 
+  let dragStartY = 0;
+
   travelgoWrapper.addEventListener('pointerdown', (e) => {
     isDragging = true;
     dragMoved = false;
     autoSpinActive = false;
     dragStartX = e.clientX;
+    dragStartY = e.clientY;
     travelgoWrapper.classList.add('dragging');
   });
 
   window.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
     const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
     if (Math.abs(dx) > 5) dragMoved = true;
+    // Allow natural vertical touch scrolling on mobile without fighting the user
+    if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+      return;
+    }
     dragStartX = e.clientX;
+    dragStartY = e.clientY;
     targetAngle -= dx * DRAG_SENSITIVITY;
   });
 
-  window.addEventListener('pointerup', () => {
+  function endDrag() {
     if (!isDragging) return;
     isDragging = false;
     autoSpinActive = true;
@@ -384,7 +393,10 @@ function initTravelGo3DCarousel() {
     setTimeout(() => {
       dragMoved = false;
     }, 60);
-  });
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
 }
 
 // Smooth Multi-Plane Scroll Choreography:
@@ -468,8 +480,10 @@ function animateLoop(now) {
   }
 
   currentAngle += (targetAngle - currentAngle) * Math.min(1, dt * 8.5);
+  const isMobileViewport = window.innerWidth <= 768;
   if (travelgoWrapper) {
-    travelgoWrapper.style.transform = `perspective(500px) rotateY(${currentAngle.toFixed(3)}deg)`;
+    const persp = isMobileViewport ? 520 : 560;
+    travelgoWrapper.style.transform = `perspective(${persp}px) rotateY(${currentAngle.toFixed(3)}deg)`;
   }
 
   const lerpK = Math.min(1, dt * 10);
@@ -606,10 +620,10 @@ function animateLoop(now) {
     // Softly grounds the peeking tip at p=0, ramps rapidly to full 1.0 as soon as the
     // bridge rises so the lower legs NEVER look floating or disconnected at any scroll position!
     if (heroBottomMist) {
-      const mistBase = isMobile ? 0.42 : 0.56;
-      const mistGrow = easeOutCubic(clamp01(p / 0.36));
+      const mistBase = isMobile ? 0.44 : 0.56;
+      const mistGrow = easeOutCubic(clamp01(p / 0.30));
       const mistOpacity = mistBase + mistGrow * (1 - mistBase);
-      const mistScaleY = (isMobile ? 0.72 : 0.78) + mistGrow * 0.32 + horizonFade * 0.14;
+      const mistScaleY = (isMobile ? 0.86 : 0.84) + mistGrow * 0.24 + horizonFade * 0.14;
       heroBottomMist.style.opacity = mistOpacity.toFixed(3);
       heroBottomMist.style.transform = `scaleY(${mistScaleY.toFixed(3)})`;
       heroBottomMist.style.transformOrigin = 'center bottom';
