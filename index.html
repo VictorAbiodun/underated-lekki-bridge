@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Top Navigation -->
@@ -88,8 +88,11 @@
             <img src="assets/birds-right.png?v=1" alt="" class="sky-sprite-img" />
           </div>
 
-          <!-- Seamless dark horizon handoff that only appears near the end of hero scroll -->
-          <div class="hero-bottom-fade" id="heroBottomFade"></div>
+          <!-- Persistent Blurry Atmospheric Darkness Veil anchoring the bridge base (prevents floating) -->
+          <div class="hero-bottom-mist" id="heroBottomMist" aria-hidden="true">
+            <div class="mist-blur-core"></div>
+            <div class="mist-gradient-sheet"></div>
+          </div>
         </div>
 
         <!-- Initial Opening State: Pure Clear Sky + UNDERATED + 3D Spinning Clothes -->
@@ -376,6 +379,6 @@
     </aside>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

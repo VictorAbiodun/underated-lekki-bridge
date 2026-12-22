@@ -398,7 +398,7 @@ const cloudsRightLayer = document.getElementById('cloudsRightLayer');
 const birdsLeftLayer = document.getElementById('birdsLeftLayer');
 const birdsRightLayer = document.getElementById('birdsRightLayer');
 const pylonLayer = document.getElementById('pylonLayer');
-const heroBottomFade = document.getElementById('heroBottomFade');
+const heroBottomMist = document.getElementById('heroBottomMist');
 const heroTop = document.getElementById('heroTop');
 const heroTeesStage = document.getElementById('heroTeesStage');
 const originalsWordmark = document.getElementById('originalsWordmark');
@@ -541,17 +541,19 @@ function animateLoop(now) {
       originalsWordmark.style.opacity = origOpacity.toFixed(3);
     }
 
-    // 5. Bridge Top / Lekki-Ikoyi Twin Pylon: rises straight up from the bottom edge!
+    // 5. Bridge Top / Lekki-Ikoyi Twin Pylon:
+    // At p=0: tip peeks up at bottom center (64% down) softly out-of-focus (blur 7px).
+    // On scroll: rises smoothly into full height (0%) while clearing razor-sharp (blur 0px)!
     if (pylonLayer) {
-      const pyYPct = 104 * (1 - bridgeIn);
-      const pyX = pointer.x * 18;
-      const pyYMouse = pointer.y * 8;
-      const pyScale = 0.90 + bridgeIn * 0.13;
-      const blurPx = (1 - bridgeIn) * 2.2;
-      const pyOpacity = clamp01(bridgeIn * 2.4);
+      const pyYPct = 64 * (1 - bridgeIn);
+      const pyX = pointer.x * 16;
+      const pyYMouse = Math.max(0, pointer.y * 6); // never lifts bottom edge upward into view
+      const pyScale = 0.90 + bridgeIn * 0.14;
+      const blurPx = Math.pow(1 - bridgeIn, 1.35) * 7.2;
+      const pyOpacity = 0.90 + bridgeIn * 0.10;
       pylonLayer.style.transform = `translate3d(${pyX.toFixed(1)}px, calc(${pyYPct.toFixed(2)}% + ${pyYMouse.toFixed(1)}px), 0) scale(${pyScale.toFixed(3)})`;
       pylonLayer.style.opacity = pyOpacity.toFixed(3);
-      pylonLayer.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+      pylonLayer.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
     }
 
     // 6. Left Soaring Birds: swoop IN from LEFT, positioned cleanly below the fixed header bar
@@ -576,9 +578,16 @@ function animateLoop(now) {
       birdsRightLayer.style.opacity = opacity.toFixed(3);
     }
 
-    // 8. Seamless dark horizon fade ONLY at the very end of the hero track into the storefront
-    if (heroBottomFade) {
-      heroBottomFade.style.opacity = (horizonFade * 0.94).toFixed(3);
+    // 8. Persistent Blurry Dark Atmospheric Mist underneath the bridge base:
+    // Softly grounds the peeking tip at p=0 (0.56), ramps rapidly to full 1.0 as soon as the
+    // bridge rises so the lower legs NEVER look floating or disconnected at any scroll position!
+    if (heroBottomMist) {
+      const mistGrow = easeOutCubic(clamp01(p / 0.36));
+      const mistOpacity = 0.56 + mistGrow * 0.44;
+      const mistScaleY = 0.78 + mistGrow * 0.30 + horizonFade * 0.14;
+      heroBottomMist.style.opacity = mistOpacity.toFixed(3);
+      heroBottomMist.style.transform = `scaleY(${mistScaleY.toFixed(3)})`;
+      heroBottomMist.style.transformOrigin = 'center bottom';
     }
 
     // 9. Opening Headline + CTA glide upward and completely clear
